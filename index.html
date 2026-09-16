@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portfolio Nasywa</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            padding: 20px 70px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background-color: palevioletred;
+
+            z-index: 1000;
+        }
+
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+
+        nav {
+            display: flex;
+            gap: 10px;
+        }
+
+
+        nav a {
+            color: white;
+            text-decoration: none;
+
+            font-size: 14px;
+
+            padding: 10px 15px;
+
+            border-radius: 8px;
+
+            transition: 0.3s;
+        }
+
+
+        nav a:hover {
+            background-color: white;
+            color: #8b3f68;
+        }
+
+
+        /* =========================
+           GENERAL SECTION
+        ========================= */
+
+        section {
+            min-height: 100vh;
+            padding: 120px 80px 80px;
+        }
+
+
+        /* =========================
+           HOME
+        ========================= */
+
+        #home {
+            background: linear-gradient(
+                135deg,
+                #fff5fa,
+                #f0e4f5
+            );
+
+            display: flex;
+            align-items: center;
+        }
+
+
+        .home-content {
+            width: 100%;
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 60px;
+        }
+
+
+        .home-text {
+            width: 55%;
+        }
+
+
+        .small-text {
+            color: palevioletred;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .home-text h1 {
+            color: #8b3f68;
+
+            font-size: 70px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .home-text h2 {
+            color: #444;
+
+            font-size: 25px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .description {
+            max-width: 520px;
+
+            color: #666;
+
+            line-height: 1.8;
+
+            margin-bottom: 30px;
+        }
+
+
+        .home-button {
+            display: inline-block;
+
+            background-color: palevioletred;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 13px 28px;
+
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+
+        .home-button:hover {
+            background-color: #8b3f68;
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =========================
+           HOME PHOTO
+        ========================= */
+
+        .home-photo {
+            width: 45%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            position: relative;
+        }
+
+
+        .circle {
+            width: 350px;
+            height: 350px;
+
+            padding: 10px;
+
+            background-color: palevioletred;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 15px 30px rgba(0, 0, 0, 0.12);
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .circle img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border: 7px solid white;
+        }
+
+
+        .circle-small {
+            width: 380px;
+            height: 380px;
+
+            border: 3px solid #c77ca0;
+
+            border-radius: 50%;
+
+            position: absolute;
+
+            top: -15px;
+            right: 20px;
+
+            z-index: 1;
+        }
+
+
+        .photo-text {
+            position: absolute;
+
+            right: -10px;
+            bottom: 20px;
+
+            background-color: white;
+
+            padding: 14px 22px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.12);
+
+            z-index: 3;
+        }
+
+
+        .photo-text p {
+            color: #8b3f68;
+
+            font-size: 13px;
+
+            margin: 4px;
+        }
+
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        #about {
+            background-color: white;
+        }
+
+
+        .about-title {
+            max-width: 1000px;
+
+            margin: 0 auto 45px;
+        }
+
+
+        .about-title p {
+            color: palevioletred;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .about-title h2 {
+            color: #8b3f68;
+
+            font-size: 40px;
+        }
+
+
+        .about-content {
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 60px;
+        }
+
+
+        .about-text {
+            width: 60%;
+        }
+
+
+        .about-text h3 {
+            color: #444;
+
+            font-size: 25px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .about-text p {
+            color: #666;
+
+            line-height: 1.8;
+
+            margin-bottom: 15px;
+        }
+
+
+        .about-box {
+            width: 280px;
+
+            padding: 30px;
+
+            background-color: #f8e7f0;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+
+        .about-box h3 {
+            color: palevioletred;
+
+            margin-bottom: 15px;
+        }
+
+
+        .about-box p {
+            color: #555;
+
+            margin-bottom: 8px;
+        }
+
+
+        .about-box span {
+            display: inline-block;
+
+            color: #999;
+
+            font-size: 13px;
+
+            margin-top: 10px;
+        }
+
+
+        .about-cards {
+            max-width: 1000px;
+
+            margin: 50px auto 0;
+
+            display: flex;
+
+            gap: 20px;
+        }
+
+
+        .about-card {
+            flex: 1;
+
+            padding: 25px;
+
+            background-color: #f8f5fa;
+
+            border: 1px solid #f0dce7;
+
+            border-radius: 15px;
+
+            transition: 0.3s;
+        }
+
+
+        .about-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+
+        .about-card h3 {
+            color: #8b3f68;
+
+            margin-bottom: 10px;
+        }
+
+
+        .about-card p {
+            color: #666;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        #skills {
+            background-color: #f8f5fa;
+
+            text-align: center;
+        }
+
+
+        #skills h2 {
+            color: #8b3f68;
+
+            font-size: 40px;
+
+            margin-bottom: 45px;
+        }
+
+
+        .skills-box {
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: flex;
+            justify-content: center;
+
+            gap: 20px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .skill {
+            width: 210px;
+
+            padding: 30px 20px;
+
+            background-color: white;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.08);
+
+            transition: 0.3s;
+        }
+
+
+        .skill:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+
+
+        .skill h3 {
+            color: palevioletred;
+
+            margin-bottom: 12px;
+        }
+
+
+        .skill p {
+            color: #666;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           PROJECT
+        ========================= */
+
+        #project {
+            background-color: white;
+
+            text-align: center;
+        }
+
+
+        .project-title {
+            margin-bottom: 45px;
+        }
+
+
+        .project-title p {
+            color: palevioletred;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .project-title h2 {
+            color: #8b3f68;
+
+            font-size: 40px;
+        }
+
+
+        .project-box {
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 25px;
+        }
+
+
+        .project {
+            flex: 1;
+
+            min-height: 190px;
+
+            padding: 30px;
+
+            background-color: #f8e7f0;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.08);
+
+            text-align: left;
+
+            transition: 0.3s;
+        }
+
+
+        .project:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+
+
+        .project h3 {
+            color: #8b3f68;
+
+            margin-bottom: 15px;
+        }
+
+
+        .project p {
+            color: #666;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        #contact {
+            background-color: #f8f5fa;
+
+            text-align: center;
+        }
+
+
+        .contact-title {
+            margin-bottom: 40px;
+        }
+
+
+        .contact-title p {
+            color: palevioletred;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .contact-title h2 {
+            color: #8b3f68;
+
+            font-size: 40px;
+        }
+
+
+        .contact-content {
+            max-width: 850px;
+
+            margin: auto;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 20px;
+        }
+
+
+        .contact-item {
+            width: 250px;
+
+            padding: 25px;
+
+            background-color: white;
+
+            border-radius: 15px;
+
+            text-decoration: none;
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.08);
+
+            transition: 0.3s;
+        }
+
+
+        .contact-item:hover {
+            transform: translateY(-6px);
+
+            box-shadow:
+                0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+
+
+        .contact-item h3 {
+            color: palevioletred;
+
+            margin-bottom: 10px;
+        }
+
+
+        .contact-item p {
+            color: #666;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            header {
+                padding: 18px 25px;
+            }
+
+
+            nav {
+                gap: 0;
+            }
+
+
+            nav a {
+                font-size: 12px;
+                padding: 8px;
+            }
+
+
+            section {
+                padding: 110px 30px 60px;
+            }
+
+
+            .home-content {
+                flex-direction: column-reverse;
+
+                text-align: center;
+            }
+
+
+            .home-text {
+                width: 100%;
+            }
+
+
+            .home-text h1 {
+                font-size: 50px;
+            }
+
+
+            .home-photo {
+                width: 100%;
+            }
+
+
+            .circle {
+                width: 280px;
+                height: 280px;
+            }
+
+
+            .circle-small {
+                width: 305px;
+                height: 305px;
+
+                right: 50%;
+                transform: translateX(50%);
+            }
+
+
+            .photo-text {
+                right: 10%;
+            }
+
+
+            .about-content {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .about-text {
+                width: 100%;
+            }
+
+
+            .about-cards {
+                flex-direction: column;
+            }
+
+
+            .project-box {
+                flex-direction: column;
+            }
+
+
+            .contact-content {
+                flex-direction: column;
+
+                align-items: center;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <header>
+
+        <div class="logo">
+            Nasywa
+        </div>
+
+
+        <nav>
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#skills">Skills</a>
+
+            <a href="#project">Project</a>
+
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =========================
+         HOME
+    ========================= -->
+
+    <section id="home">
+
+        <div class="home-content">
+
+
+            <div class="home-text">
+
+                <p class="small-text">
+                    HELLO, I'M
+                </p>
+
+
+                <h1>
+                    Nasywa
+                </h1>
+
+
+                <h2>
+                    Software Engineering Student
+                </h2>
+
+
+                <p class="description">
+                    I am a first-semester Software Engineering
+                    student who is currently learning HTML and CSS.
+                    I am also interested in technology, design,
+                    and AI tools.
+                </p>
+
+
+                <a href="#project" class="home-button">
+                    My Projects
+                </a>
+
+            </div>
+
+
+
+            <div class="home-photo">
+
+                <div class="circle">
+
+                    <img
+                        src="img/ChatGPT Image 24 Agu 2026, 13.11.55.png"
+                        alt="Nasywa"
+                    >
+
+                </div>
+
+
+                <div class="circle-small"></div>
+
+
+                <div class="photo-text">
+
+                    <p>RPL Student</p>
+
+                    <p>Tech Enthusiast</p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         ABOUT
+    ========================= -->
+
+    <section id="about">
+
+
+        <div class="about-title">
+
+            <p>
+                GET TO KNOW ME
+            </p>
+
+            <h2>
+                About Me
+            </h2>
+
+        </div>
+
+
+
+        <div class="about-content">
+
+
+            <div class="about-text">
+
+                <h3>
+                    Hello, I'm Nasywa
+                </h3>
+
+
+                <p>
+                    I am a first-semester Software Engineering
+                    student at Politeknik IDN.
+                </p>
+
+
+                <p>
+                    I am currently learning the basics of web
+                    development, especially HTML and CSS.
+                </p>
+
+
+                <p>
+                    Besides programming, I also enjoy creating
+                    designs using Canva and Figma and exploring
+                    different AI tools.
+                </p>
+
+            </div>
+
+
+
+            <div class="about-box">
+
+                <h3>
+                    Education
+                </h3>
+
+
+                <p>
+                    Politeknik IDN
+                </p>
+
+
+                <p>
+                    Software Engineering
+                </p>
+
+
+                <span>
+                    2026 - Present
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="about-cards">
+
+
+            <div class="about-card">
+
+                <h3>
+                    Currently Learning
+                </h3>
+
+                <p>
+                    HTML and CSS
+                </p>
+
+            </div>
+
+
+
+            <div class="about-card">
+
+                <h3>
+                    Interest
+                </h3>
+
+                <p>
+                    Web Development, Technology,
+                    Design and AI Tools
+                </p>
+
+            </div>
+
+
+
+            <div class="about-card">
+
+                <h3>
+                    My Goal
+                </h3>
+
+                <p>
+                    Improve my programming skills
+                    step by step.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         SKILLS
+    ========================= -->
+
+    <section id="skills">
+
+
+        <h2>
+            My Skills
+        </h2>
+
+
+        <div class="skills-box">
+
+
+            <div class="skill">
+
+                <h3>
+                    HTML
+                </h3>
+
+                <p>
+                    Basic HTML structure
+                    and elements.
+                </p>
+
+            </div>
+
+
+
+            <div class="skill">
+
+                <h3>
+                    CSS
+                </h3>
+
+                <p>
+                    Basic styling,
+                    layout and design.
+                </p>
+
+            </div>
+
+
+
+            <div class="skill">
+
+                <h3>
+                    Canva
+                </h3>
+
+                <p>
+                    Creating simple
+                    graphic designs.
+                </p>
+
+            </div>
+
+
+
+            <div class="skill">
+
+                <h3>
+                    Figma
+                </h3>
+
+                <p>
+                    Basic interface
+                    and UI design.
+                </p>
+
+            </div>
+
+
+
+            <div class="skill">
+
+                <h3>
+                    AI Tools
+                </h3>
+
+                <p>
+                    Exploring AI tools
+                    for learning and projects.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         PROJECT
+    ========================= -->
+
+    <section id="project">
+
+
+        <div class="project-title">
+
+            <p>
+                MY WORK
+            </p>
+
+            <h2>
+                My Projects
+            </h2>
+
+        </div>
+
+
+
+        <div class="project-box">
+
+
+            <div class="project">
+
+                <h3>
+                    HTML & CSS Practice
+                </h3>
+
+                <p>
+                    Simple web pages created
+                    to practice HTML and CSS.
+                </p>
+
+            </div>
+
+
+
+            <div class="project">
+
+                <h3>
+                    Canva & Figma Design
+                </h3>
+
+                <p>
+                    Simple poster and interface
+                    designs created using Canva
+                    and Figma.
+                </p>
+
+            </div>
+
+
+
+            <div class="project">
+
+                <h3>
+                    AI Projects & Experiments
+                </h3>
+
+                <p>
+                    Small projects and experiments
+                    created while exploring
+                    different AI tools.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         CONTACT
+    ========================= -->
+
+    <section id="contact">
+
+
+        <div class="contact-title">
+
+            <p>
+                GET IN TOUCH
+            </p>
+
+            <h2>
+                Contact Me
+            </h2>
+
+        </div>
+
+
+
+        <div class="contact-content">
+
+
+            <a
+                href="mailto:nswaawa31@gmail.com"
+                class="contact-item"
+            >
+
+                <h3>
+                    Email
+                </h3>
+
+                <p>
+                    nswaawa31@gmail.com
+                </p>
+
+            </a>
+
+
+
+            <a
+                href="https://www.instagram.com/instagramreal_nswa07/"
+                target="_blank"
+                class="contact-item"
+            >
+
+                <h3>
+                    Instagram
+                </h3>
+
+                <p>
+                    @instagramreal_nswa07
+                </p>
+
+            </a>
+
+
+
+            <a
+                href="https://www.linkedin.com/in/nasywa-rosyidi-764047432/"
+                target="_blank"
+                class="contact-item"
+            >
+
+                <h3>
+                    LinkedIn
+                </h3>
+
+                <p>
+                    Nasywa Rosyidi
+                </p>
+
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+
+</body>
+
+</html>
