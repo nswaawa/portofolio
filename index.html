@@ -5,10 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nasywa Rosyidi — Portofolio</title>
+    <meta name="description" content="Portofolio Nasywa Rosyidi, mahasiswi Rekayasa Perangkat Lunak Politeknik IDN dan web developer.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- React (tanpa install, langsung dari CDN) -->
     <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
@@ -17,712 +18,424 @@
 
     <style>
         :root {
-            --hitam: #0a0a0a;
-            --hitam-2: #121212;
-            --kartu: #171717;
-            --garis: #262626;
-            --putih: #f5f5f5;
-            --pudar: #a3a3a3;
-            --redup: #6b6b6b;
+            --hitam: #040203;
+            --malam: #0c0507;
+            --kaca: rgba(24, 10, 13, .55);
+            --garis: rgba(255, 255, 255, .09);
+            --garis-2: rgba(255, 255, 255, .18);
+            --putih: #f7f5f5;
+            --pudar: #aaa3a4;
+            --redup: #6d6567;
             --merah: #e11d2e;
-            --merah-tua: #a3111f;
+            --merah-terang: #ff4d5e;
+            --merah-tua: #7d0c17;
+            --judul: 'Outfit', sans-serif;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-
         body {
-            font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             background: var(--hitam);
             color: var(--putih);
             line-height: 1.65;
             overflow-x: hidden;
         }
-
+        body.terkunci { overflow: hidden; }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+        img { display: block; max-width: 100%; }
+        svg { width: 18px; height: 18px; flex-shrink: 0; }
         ::selection { background: var(--merah); color: #fff; }
-        a { color: inherit; }
-        img { display: block; }
-        section { padding: 120px 24px; position: relative; }
-        .wadah { max-width: 1160px; margin: 0 auto; }
-        .merah { color: var(--merah); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--hitam); }
+        ::-webkit-scrollbar-thumb { background: var(--merah-tua); border-radius: 8px; }
 
-        /* ---------- animasi ---------- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1);
+        .wadah { width: min(1180px, 92%); margin: 0 auto; position: relative; }
+        .merah { color: var(--merah-terang); }
+        .kaca {
+            background: var(--kaca);
+            border: 1px solid var(--garis);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
         }
+
+        /* ---------- Reveal ---------- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
         .reveal.tampil { opacity: 1; transform: none; }
 
-        @keyframes naik { from { transform: translateY(110%); } to { transform: none; } }
-        @keyframes muncul { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-        @keyframes melayang { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-        @keyframes jalan { to { transform: translateX(-50%); } }
-        @keyframes putar { to { transform: rotate(360deg); } }
-
-        /* ---------- header ---------- */
-        .progres {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%;
-            height: 3px;
-            background: var(--merah);
-            transform-origin: left;
-            z-index: 200;
+        /* ---------- Opening ---------- */
+        .opening {
+            position: fixed; inset: 0; z-index: 100;
+            background: #000;
+            display: grid; place-items: center;
+            transition: opacity .9s ease;
+            cursor: pointer;
         }
-
-        header {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%;
-            padding: 18px 24px;
-            z-index: 100;
-            transition: .3s;
-        }
-
-        header.solid {
-            padding: 12px 24px;
-            background: rgba(10, 10, 10, .85);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--garis);
-        }
-
-        .header-isi {
-            max-width: 1160px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .logo img { width: 44px; height: 44px; filter: invert(1); mix-blend-mode: screen; }
-
-        nav { display: flex; align-items: center; gap: 6px; }
-
-        nav a {
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--pudar);
-            padding: 8px 14px;
+        .opening.hilang { opacity: 0; pointer-events: none; }
+        .opening canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .opening-isi { position: relative; text-align: center; transition: opacity .5s, transform .5s; }
+        .opening.warp .opening-isi { opacity: 0; transform: scale(.8); }
+        .cincin {
+            width: 74px; height: 74px; margin: 0 auto 22px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, .08);
+            border-top-color: var(--merah);
+            border-right-color: var(--merah-terang);
+            animation: putar 1s linear infinite;
             position: relative;
-            transition: color .2s;
         }
-
-        nav a::after {
-            content: "";
-            position: absolute;
-            left: 14px; right: 14px; bottom: 2px;
-            height: 2px;
-            background: var(--merah);
-            transform: scaleX(0);
-            transition: transform .3s;
+        .cincin::after {
+            content: ''; position: absolute; inset: 10px; border-radius: 50%;
+            border: 2px solid transparent; border-bottom-color: rgba(255, 255, 255, .6);
+            animation: putar 1.6s linear infinite reverse;
         }
+        @keyframes putar { to { transform: rotate(360deg); } }
+        .opening-isi b { font-family: var(--judul); font-size: 2.2rem; font-weight: 700; display: block; }
+        .opening-isi p { color: var(--pudar); font-size: .9rem; margin-top: 4px; }
+        .opening-isi small { display: block; margin-top: 26px; color: var(--redup); font-size: .75rem; letter-spacing: .1em; }
 
-        nav a:hover, nav a.aktif { color: var(--putih); }
-        nav a:hover::after, nav a.aktif::after { transform: scaleX(1); }
-
-        .nav-tombol {
-            margin-left: 10px;
-            background: var(--merah);
-            color: #fff !important;
-            border-radius: 50px;
-            padding: 9px 20px !important;
-            font-weight: 600 !important;
+        /* ---------- Latar semesta ---------- */
+        #semesta { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .nebula {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background:
+                radial-gradient(ellipse 60% 45% at 85% 15%, rgba(140, 12, 26, .28), transparent 70%),
+                radial-gradient(ellipse 55% 50% at 10% 70%, rgba(110, 8, 20, .22), transparent 70%),
+                radial-gradient(ellipse 40% 30% at 50% 110%, rgba(225, 29, 46, .12), transparent 70%);
         }
+        main, footer, nav { position: relative; z-index: 2; }
 
-        .nav-tombol::after { display: none; }
-        .nav-tombol:hover { background: var(--merah-tua); }
+        /* ---------- HUD game meteor ---------- */
+        .hud {
+            position: fixed; left: 16px; bottom: 16px; z-index: 5;
+            padding: 12px 14px; border-radius: 12px; width: 190px;
+            font-size: .72rem; color: var(--pudar);
+            transition: opacity .4s, transform .4s;
+        }
+        .hud.tutup { width: auto; }
+        .hud-atas { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--putih); font-weight: 600; margin-bottom: 6px; }
+        .hud.tutup .hud-atas { margin: 0; }
+        .hud-atas button { font-size: .7rem; color: var(--pudar); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--garis); }
+        .hud-atas button:hover { color: #fff; border-color: var(--merah); }
+        .hud-baris { display: flex; justify-content: space-between; }
+        .hud-baris b { color: var(--putih); }
+        .nyawa { height: 5px; border-radius: 4px; background: rgba(255, 255, 255, .1); margin-top: 8px; overflow: hidden; }
+        .nyawa i { display: block; height: 100%; background: linear-gradient(90deg, var(--merah-tua), var(--merah-terang)); transition: width .3s; }
+        .hud-tips { margin-top: 6px; font-size: .66rem; color: var(--redup); }
 
-        /* ---------- tombol ---------- */
+        /* ---------- Navigasi ---------- */
+        nav {
+            position: fixed !important; top: 0; left: 0; right: 0; z-index: 20 !important;
+            transition: background .3s, border-color .3s;
+            border-bottom: 1px solid transparent;
+        }
+        nav.gulir { background: rgba(4, 2, 3, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--garis); }
+        .nav-isi { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+        .logo img { height: 34px; filter: invert(1); }
+        .nav-link { display: flex; gap: 6px; }
+        .nav-link a {
+            display: flex; align-items: center; gap: 7px;
+            padding: 8px 14px; border-radius: 10px;
+            font-size: .88rem; color: var(--pudar); font-weight: 500;
+            transition: color .2s, background .2s;
+        }
+        .nav-link a svg { width: 15px; height: 15px; }
+        .nav-link a:hover { color: #fff; }
+        .nav-link a.aktif { color: #fff; background: rgba(225, 29, 46, .16); }
+        .nav-kanan { display: flex; align-items: center; gap: 14px; }
+        .nav-sos { display: flex; gap: 10px; }
+        .nav-sos a { color: var(--pudar); transition: color .2s, transform .2s; }
+        .nav-sos a:hover { color: var(--merah-terang); transform: translateY(-2px); }
+        .nav-sos svg { width: 17px; height: 17px; }
+        .tombol-kecil { padding: 8px 16px; border: 1px solid var(--garis-2); border-radius: 10px; font-size: .85rem; font-weight: 600; transition: all .2s; }
+        .tombol-kecil:hover { border-color: var(--merah); background: var(--merah); }
+        .burger { display: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--garis-2); place-items: center; }
+        .burger svg { width: 20px; height: 20px; }
+
+        /* ---------- Tombol ---------- */
         .tombol {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 600;
-            padding: 15px 28px;
-            border-radius: 50px;
-            transition: .3s;
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 13px 24px; border-radius: 10px;
+            font-weight: 600; font-size: .92rem;
+            transition: transform .25s, box-shadow .25s, background .25s, border-color .25s;
         }
-
-        .tombol .panah { transition: transform .3s; }
+        .tombol-merah { background: linear-gradient(135deg, var(--merah-terang), var(--merah)); color: #fff; box-shadow: 0 8px 30px rgba(225, 29, 46, .35); }
+        .tombol-merah:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(225, 29, 46, .5); }
+        .tombol-garis { border: 1px solid var(--garis-2); }
+        .tombol-garis:hover { border-color: var(--merah); background: rgba(225, 29, 46, .1); }
+        .tombol .panah { transition: transform .25s; }
         .tombol:hover .panah { transform: translateX(4px); }
-        .tombol-merah { background: var(--merah); color: #fff; }
-        .tombol-merah:hover { background: var(--merah-tua); box-shadow: 0 12px 30px rgba(225, 29, 46, .35); }
-        .tombol-garis { border: 1px solid #3a3a3a; }
-        .tombol-garis:hover { border-color: var(--putih); }
 
-        /* ---------- judul bagian ---------- */
-        .judul-bagian { margin-bottom: 56px; }
-
-        .label {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--merah);
-            margin-bottom: 14px;
+        /* ---------- Beranda ---------- */
+        #beranda { min-height: 100vh; position: relative; display: flex; align-items: center; overflow: hidden; padding: 110px 0 140px; }
+        .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; position: relative; z-index: 2; }
+        .lencana {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--merah), var(--merah-tua));
+            padding: 6px 16px; border-radius: 6px;
+            font-family: var(--judul); font-size: 1.55rem; font-weight: 600;
+            box-shadow: 0 0 30px rgba(225, 29, 46, .35);
+            animation: masuk .8s .1s both;
         }
-
-        .label::before { content: ""; width: 28px; height: 2px; background: var(--merah); }
-
-        .judul-bagian h2 {
-            font-size: 48px;
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -1.5px;
+        .hero h1 {
+            font-family: var(--judul); font-weight: 700;
+            font-size: clamp(2.3rem, 5.2vw, 4rem); line-height: 1.12;
+            margin: 18px 0 18px; min-height: 2.3em;
+            animation: masuk .8s .25s both;
         }
+        .kursor { display: inline-block; width: 3px; height: .9em; background: var(--merah-terang); margin-left: 4px; vertical-align: -.08em; animation: kedip 1s steps(1) infinite; }
+        @keyframes kedip { 50% { opacity: 0; } }
+        .hero-desk { color: var(--pudar); max-width: 520px; font-size: 1.02rem; animation: masuk .8s .4s both; }
+        .hero-aksi { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; animation: masuk .8s .55s both; }
+        @keyframes masuk { from { opacity: 0; transform: translateY(30px); } }
 
-        /* ---------- BERANDA ---------- */
-        #beranda {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 130px;
+        /* Astronot versi Nasywa: foto melayang dalam orbit */
+        .orbit-wadah { position: relative; aspect-ratio: 1; width: min(440px, 100%); margin: 0 auto; animation: masuk 1s .4s both; }
+        .melayang { position: absolute; inset: 0; animation: layang 6s ease-in-out infinite; }
+        @keyframes layang { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-22px) rotate(2deg); } }
+        .planet {
+            position: absolute; inset: 14%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #3a0a10, #12040616 60%), radial-gradient(circle at 50% 50%, #1a0508, #070203);
+            box-shadow: inset -30px -30px 60px rgba(0, 0, 0, .7), inset 10px 10px 40px rgba(255, 77, 94, .18), 0 0 90px rgba(225, 29, 46, .3);
             overflow: hidden;
         }
-
-        /* cahaya merah di latar */
-        #beranda::before {
-            content: "";
-            position: absolute;
-            width: 700px;
-            height: 700px;
-            right: -200px;
-            top: -150px;
-            background: radial-gradient(circle, rgba(225, 29, 46, .22), transparent 65%);
+        .planet img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 82%; filter: drop-shadow(0 0 20px rgba(0, 0, 0, .6)); }
+        .orbit {
+            position: absolute; inset: 2%;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 255, 255, .16);
+            animation: putar 30s linear infinite;
+        }
+        .orbit.dua { inset: -6%; border-style: solid; border-color: rgba(225, 29, 46, .22); animation-duration: 45s; animation-direction: reverse; }
+        .bulan { position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, var(--merah-terang)); box-shadow: 0 0 18px var(--merah-terang); }
+        .orbit.dua .bulan { top: auto; bottom: 14%; left: 4%; width: 9px; height: 9px; background: #fff; box-shadow: 0 0 12px #fff; }
+        .cincin-planet {
+            position: absolute; left: -8%; right: -8%; top: 46%; height: 16%;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 77, 94, .45);
+            transform: rotate(-14deg);
+            box-shadow: 0 0 24px rgba(225, 29, 46, .3);
             pointer-events: none;
         }
-
-        .beranda-isi {
-            position: relative;
-            display: grid;
-            grid-template-columns: 1.25fr 1fr;
-            gap: 60px;
-            align-items: center;
-            width: 100%;
+        .label-orbit {
+            position: absolute; padding: 8px 14px; border-radius: 10px;
+            font-size: .78rem; font-weight: 600; white-space: nowrap;
+            display: flex; align-items: center; gap: 8px;
+            animation: layang 5s ease-in-out infinite;
         }
+        .label-orbit i { width: 8px; height: 8px; border-radius: 50%; background: var(--merah-terang); box-shadow: 0 0 10px var(--merah-terang); }
+        .label-orbit.a { top: 8%; right: -2%; animation-delay: -1s; }
+        .label-orbit.b { bottom: 12%; left: -6%; animation-delay: -3s; }
 
-        .sapa {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--pudar);
+        /* Lanskap batu alien */
+        .lanskap { position: absolute; left: 0; right: 0; bottom: 0; height: 34vh; min-height: 200px; z-index: 1; pointer-events: none; }
+        .lanskap svg { width: 100%; height: 100%; }
+        .gulir-bawah { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 3; color: var(--pudar); font-size: .75rem; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .gulir-bawah span { width: 22px; height: 36px; border: 2px solid var(--garis-2); border-radius: 12px; position: relative; }
+        .gulir-bawah span::after { content: ''; position: absolute; top: 6px; left: 50%; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: var(--merah-terang); animation: roda 1.6s infinite; }
+        @keyframes roda { to { transform: translateY(12px); opacity: 0; } }
+
+        /* ---------- Judul section besar ---------- */
+        section { padding: 120px 0; position: relative; }
+        .judul-besar { text-align: center; margin-bottom: 70px; }
+        .judul-besar h2 {
+            font-family: var(--judul); font-weight: 700;
+            font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.05;
+            letter-spacing: .02em;
+            text-shadow: 0 0 40px rgba(225, 29, 46, .35);
+        }
+        .judul-besar p { color: var(--pudar); max-width: 560px; margin: 14px auto 0; }
+        .judul-besar .kecil { display: inline-block; color: var(--merah-terang); font-size: .8rem; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; margin-bottom: 10px; }
+
+        /* ---------- Tentang ---------- */
+        .tentang-atas { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: center; margin-bottom: 70px; }
+        .potret { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4/5; max-width: 380px; margin: 0 auto; background: radial-gradient(circle at 50% 30%, #3a0a10, #0b0304 70%); border: 1px solid var(--garis); }
+        .potret img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 92%; }
+        .potret::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(4, 2, 3, .7), transparent 40%); }
+        .tentang-teks h3 { font-family: var(--judul); font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.15; margin-bottom: 18px; }
+        .tentang-teks p { color: var(--pudar); margin-bottom: 14px; }
+        .tentang-teks b { color: var(--putih); font-weight: 600; }
+        .statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+        .stat { padding: 18px; border-radius: 16px; transition: border-color .3s, transform .3s; }
+        .stat:hover { border-color: rgba(225, 29, 46, .5); transform: translateY(-4px); }
+        .stat b { font-family: var(--judul); font-size: 2.2rem; display: block; line-height: 1; color: var(--merah-terang); }
+        .stat span { font-size: .82rem; color: var(--pudar); }
+        .dua-kolom { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .dua-kolom h4 { font-family: var(--judul); font-size: 1.35rem; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+        .dua-kolom h4 svg { color: var(--merah-terang); width: 22px; height: 22px; }
+        .garis-waktu { position: relative; padding-left: 26px; }
+        .garis-waktu::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--merah), transparent); }
+        .titik-waktu { position: relative; margin-bottom: 16px; padding: 16px 18px; border-radius: 14px; transition: border-color .3s; }
+        .titik-waktu:hover { border-color: rgba(225, 29, 46, .45); }
+        .titik-waktu::before { content: ''; position: absolute; left: -26px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--hitam); border: 2px solid var(--merah-terang); box-shadow: 0 0 12px var(--merah); }
+        .titik-waktu b { display: block; font-weight: 600; }
+        .titik-waktu .sub { color: var(--pudar); font-size: .88rem; }
+        .titik-waktu .waktu { color: var(--merah-terang); font-size: .78rem; font-weight: 600; margin-top: 2px; }
+        .titik-waktu .desk { color: var(--pudar); font-size: .86rem; margin-top: 8px; }
+        .catatan { color: var(--redup); font-size: .8rem; margin-top: 4px; font-style: italic; }
+
+        /* ---------- Proyek ---------- */
+        .filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 60px; }
+        .filter button { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--garis); font-size: .86rem; color: var(--pudar); transition: all .25s; }
+        .filter button:hover { color: #fff; border-color: var(--garis-2); }
+        .filter button.aktif { background: var(--merah); border-color: var(--merah); color: #fff; box-shadow: 0 0 20px rgba(225, 29, 46, .4); }
+        .filter sup { font-size: .65rem; opacity: .7; }
+
+        .proyek { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; min-height: 70vh; padding: 40px 0; }
+        .proyek.balik .proyek-teks { order: 2; }
+        .proyek-teks { text-align: center; }
+        .proyek-teks .nomor { font-family: var(--judul); color: var(--merah-terang); font-weight: 700; letter-spacing: .2em; font-size: .85rem; }
+        .proyek-teks h3 { font-family: var(--judul); font-size: clamp(1.7rem, 3.4vw, 2.6rem); text-transform: uppercase; line-height: 1.1; margin: 8px 0 14px; letter-spacing: .02em; }
+        .proyek-teks p { color: var(--pudar); max-width: 440px; margin: 0 auto; font-size: .95rem; }
+        .chip-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 24px; }
+        .chip { padding: 5px 12px; border-radius: 8px; font-size: .78rem; background: rgba(225, 29, 46, .1); border: 1px solid rgba(225, 29, 46, .3); color: #ffd5d9; }
+        .tautan { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .tautan a { padding: 10px 18px; border-radius: 10px; font-size: .86rem; font-weight: 600; }
+        .tautan a:first-child { background: var(--merah); box-shadow: 0 6px 24px rgba(225, 29, 46, .35); }
+        .tautan a:not(:first-child) { border: 1px solid var(--garis-2); }
+        .tautan a:hover { transform: translateY(-2px); }
+        .belum { color: var(--redup); font-size: .85rem; font-style: italic; }
+
+        /* Laptop 3D */
+        .panggung { perspective: 1400px; display: grid; place-items: center; }
+        .laptop { width: min(520px, 100%); transform-style: preserve-3d; transition: transform .2s ease-out; }
+        .laptop-layar {
+            aspect-ratio: 16/10; border-radius: 14px 14px 4px 4px;
+            background: #111; border: 10px solid #1d1a1b; border-bottom-width: 14px;
+            overflow: hidden; position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 60px rgba(225, 29, 46, .18);
+        }
+        .laptop-layar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+        .layar-kosong { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 30% 20%, #4a0d15, #0d0405 70%); }
+        .layar-kosong span { font-family: var(--judul); font-size: 4rem; font-weight: 800; color: rgba(255, 255, 255, .9); text-shadow: 0 0 40px var(--merah); }
+        .layar-kosong small { position: absolute; bottom: 12px; font-size: .72rem; color: var(--redup); }
+        .laptop-alas { height: 14px; margin: 0 -7%; background: linear-gradient(#2b2728, #121011); border-radius: 0 0 16px 16px; position: relative; }
+        .laptop-alas::before { content: ''; position: absolute; top: 0; left: 50%; width: 16%; height: 6px; margin-left: -8%; background: #0a0909; border-radius: 0 0 8px 8px; }
+        .bayangan { width: 80%; height: 30px; margin: 22px auto 0; background: radial-gradient(ellipse, rgba(225, 29, 46, .35), transparent 70%); filter: blur(6px); }
+
+        /* ---------- Keahlian: konstelasi ---------- */
+        .konstelasi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+        .rasi { border-radius: 20px; padding: 22px 22px 10px; position: relative; overflow: hidden; }
+        .rasi h4 { font-family: var(--judul); font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+        .rasi h4::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--merah-terang); box-shadow: 0 0 10px var(--merah-terang); }
+        .langit-rasi { position: relative; height: 230px; }
+        .langit-rasi svg.garis-rasi { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .garis-rasi line { stroke: rgba(255, 77, 94, .35); stroke-width: 1; stroke-dasharray: 4 4; animation: alir 3s linear infinite; }
+        @keyframes alir { to { stroke-dashoffset: -16; } }
+        .bintang-tech { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 6px; animation: kelip 4s ease-in-out infinite; }
+        @keyframes kelip { 50% { transform: translate(-50%, calc(-50% - 6px)); } }
+        .tech-ikon {
+            width: 54px; height: 54px; border-radius: 50%;
+            display: grid; place-items: center;
+            background: radial-gradient(circle, rgba(255, 255, 255, .1), rgba(20, 8, 10, .9));
+            border: 1px solid var(--garis-2);
+            box-shadow: 0 0 22px rgba(225, 29, 46, .25);
+            transition: transform .3s, box-shadow .3s;
+        }
+        .bintang-tech:hover .tech-ikon { transform: scale(1.15); box-shadow: 0 0 30px rgba(225, 29, 46, .6); }
+        .tech-ikon img { width: 28px; height: 28px; }
+        .tech-ikon img.putih { filter: invert(1); }
+        .tech-ikon .inisial { font-weight: 700; font-size: .85rem; }
+        .bintang-tech span { font-size: .74rem; color: var(--pudar); white-space: nowrap; }
+
+        .rute { margin-top: 50px; padding: 28px; border-radius: 20px; }
+        .rute h4 { font-family: var(--judul); font-size: 1.2rem; margin-bottom: 20px; }
+        .rute-list { display: flex; flex-wrap: wrap; gap: 10px; }
+        .langkah { display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 7px; border-radius: 999px; border: 1px solid var(--garis); font-size: .84rem; color: var(--pudar); }
+        .langkah i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .07); font-size: .72rem; font-weight: 700; color: var(--putih); }
+        .langkah.baru { border-color: var(--merah); color: #fff; }
+        .langkah.baru i { background: var(--merah); }
+
+        /* ---------- Karya ---------- */
+        .galeri { columns: 4 230px; column-gap: 14px; }
+        .karya {
+            display: block; width: 100%; margin-bottom: 14px; break-inside: avoid;
+            position: relative; border-radius: 14px; overflow: hidden;
             border: 1px solid var(--garis);
-            padding: 7px 16px;
-            border-radius: 50px;
-            margin-bottom: 26px;
-            animation: muncul .8s both;
+            animation: muncul .6s calc(var(--i) * 50ms) both;
         }
+        @keyframes muncul { from { opacity: 0; transform: translateY(20px) scale(.97); } }
+        .karya img { width: 100%; transition: transform .5s; }
+        .karya:hover img { transform: scale(1.06); }
+        .karya-label { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 6px; font-size: .72rem; background: rgba(0, 0, 0, .65); opacity: 0; transform: translateY(6px); transition: all .3s; }
+        .karya:hover .karya-label { opacity: 1; transform: none; }
+        .putar { position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; display: grid; place-items: center; background: var(--merah); box-shadow: 0 0 30px var(--merah); font-size: .9rem; }
+        .lebih { text-align: center; margin-top: 30px; }
+        .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .92); display: flex; align-items: center; justify-content: center; gap: 14px; padding: 20px; animation: fade .3s; }
+        @keyframes fade { from { opacity: 0; } }
+        .lb-isi { max-width: min(1000px, 86vw); text-align: center; }
+        .lb-isi img { max-height: 82vh; margin: 0 auto; border-radius: 10px; }
+        .lb-isi iframe { width: min(1000px, 86vw); aspect-ratio: 16/9; border: 0; border-radius: 10px; }
+        .lb-isi p { margin-top: 12px; color: var(--pudar); font-size: .85rem; }
+        .lb-tutup { position: absolute; top: 18px; right: 22px; font-size: 1.4rem; }
+        .lb-panah { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--garis-2); font-size: 1.6rem; flex-shrink: 0; }
+        .lb-panah:hover { background: var(--merah); border-color: var(--merah); }
 
-        .sapa i {
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: var(--merah);
-            box-shadow: 0 0 0 4px rgba(225, 29, 46, .25);
+        /* ---------- Kontak ---------- */
+        #kontak { overflow: hidden; }
+        .planet-latar { position: absolute; border-radius: 50%; pointer-events: none; animation: layang 9s ease-in-out infinite; }
+        .planet-latar.a { width: 340px; height: 340px; right: -110px; top: 90px; background: radial-gradient(circle at 30% 30%, #5a1019, #1a0508 60%, #070203); box-shadow: 0 0 80px rgba(225, 29, 46, .25); }
+        .planet-latar.b { width: 160px; height: 160px; left: 4%; bottom: 120px; background: radial-gradient(circle at 30% 30%, #3b3536, #121011 70%); animation-delay: -4s; }
+        .planet-latar.c { width: 60px; height: 60px; left: 22%; top: 160px; background: radial-gradient(circle at 30% 30%, #ff8a95, var(--merah-tua)); animation-delay: -2s; }
+        .kontak-isi { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; max-width: 980px; margin: 0 auto; position: relative; z-index: 2; }
+        .kotak { border-radius: 20px; padding: 28px; }
+        .kotak h3 { font-family: var(--judul); font-size: 1.4rem; }
+        .kotak > p { color: var(--pudar); font-size: .9rem; margin-bottom: 20px; }
+        .isian { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px; border-radius: 12px; margin-bottom: 12px; background: rgba(255, 255, 255, .04); border: 1px solid var(--garis); transition: border-color .25s, box-shadow .25s; }
+        .isian:focus-within { border-color: var(--merah); box-shadow: 0 0 0 3px rgba(225, 29, 46, .15); }
+        .isian svg { color: var(--redup); margin-top: 3px; }
+        .isian input, .isian textarea { flex: 1; background: none; border: 0; outline: 0; color: var(--putih); font: inherit; font-size: .92rem; resize: vertical; }
+        .isian textarea { min-height: 120px; }
+        .kirim { width: 100%; justify-content: center; margin-top: 6px; }
+        .temukan { display: flex; flex-direction: column; gap: 10px; }
+        .temukan a { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--garis); transition: all .25s; }
+        .temukan a:hover { border-color: var(--merah); transform: translateX(5px); background: rgba(225, 29, 46, .07); }
+        .temukan .ikon-bulat { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: rgba(225, 29, 46, .14); color: var(--merah-terang); }
+        .temukan b { display: block; font-size: .9rem; }
+        .temukan span { font-size: .78rem; color: var(--pudar); word-break: break-all; }
+
+        footer { border-top: 1px solid var(--garis); padding: 26px 0; }
+        .footer-isi { display: flex; justify-content: space-between; align-items: center; color: var(--redup); font-size: .85rem; }
+        .footer-isi a:hover { color: var(--merah-terang); }
+
+        /* ---------- Responsif ---------- */
+        @media (max-width: 980px) {
+            .nav-link, .nav-sos { display: none; }
+            .burger { display: grid; }
+            .nav-link.buka {
+                display: flex; flex-direction: column;
+                position: absolute; top: 72px; left: 4%; right: 4%;
+                padding: 12px; border-radius: 16px;
+                background: rgba(10, 4, 6, .95); border: 1px solid var(--garis);
+            }
+            .hero, .tentang-atas, .dua-kolom, .kontak-isi { grid-template-columns: 1fr; }
+            .hero { text-align: center; }
+            .hero-desk { margin: 0 auto; }
+            .hero-aksi { justify-content: center; }
+            .orbit-wadah { width: min(320px, 80%); }
+            .potret { max-width: 300px; }
+            .proyek { grid-template-columns: 1fr; gap: 30px; min-height: auto; padding: 50px 0; }
+            .proyek.balik .proyek-teks { order: 0; }
+            .konstelasi-grid { grid-template-columns: 1fr; }
+            .hud { display: none; }
         }
-
-        .nama {
-            font-size: 92px;
-            font-weight: 800;
-            line-height: .95;
-            letter-spacing: -4px;
-            margin-bottom: 26px;
+        @media (max-width: 560px) {
+            section { padding: 90px 0; }
+            .lencana { font-size: 1.2rem; }
+            .statistik { grid-template-columns: 1fr; }
+            .label-orbit { display: none; }
+            .tombol-kecil { display: none; }
+            .lb-panah { display: none; }
         }
-
-        .nama .baris { display: block; overflow: hidden; padding-bottom: 6px; }
-        .nama .huruf { display: inline-block; animation: naik .9s cubic-bezier(.2, .8, .2, 1) both; }
-
-        .peran {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            animation: muncul .8s .7s both;
-        }
-
-        .deskripsi {
-            color: var(--pudar);
-            max-width: 480px;
-            margin-bottom: 36px;
-            animation: muncul .8s .85s both;
-        }
-
-        .tombol-grup { display: flex; gap: 12px; flex-wrap: wrap; animation: muncul .8s 1s both; }
-
-        .angka {
-            display: flex;
-            gap: 48px;
-            margin-top: 56px;
-            padding-top: 28px;
-            border-top: 1px solid var(--garis);
-            animation: muncul .8s 1.15s both;
-        }
-
-        .angka b { display: block; font-size: 38px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
-        .angka span { font-size: 13px; color: var(--pudar); }
-
-        /* foto */
-        .foto-wrap {
-            position: relative;
-            justify-self: center;
-            width: 100%;
-            max-width: 390px;
-            animation: muncul 1s .4s both;
-        }
-
-        .foto-blok {
-            position: absolute;
-            inset: 0;
-            background: var(--merah);
-            border-radius: 24px;
-            transform: translate(22px, 22px);
-            transition: transform .5s;
-        }
-
-        .foto-wrap:hover .foto-blok { transform: translate(12px, 12px); }
-
-        .foto {
-            position: relative;
-            aspect-ratio: 4 / 5;
-            border-radius: 24px;
-            overflow: hidden;
-            background: var(--kartu);
-        }
-
-        .foto img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 15%;
-            transition: transform .7s;
-        }
-
-        .foto-wrap:hover .foto img { transform: scale(1.05); }
-
-        .lencana {
-            position: absolute;
-            background: var(--putih);
-            color: var(--hitam);
-            padding: 12px 18px;
-            border-radius: 14px;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
-            font-size: 13px;
-            line-height: 1.3;
-            animation: melayang 4s ease-in-out infinite;
-            z-index: 2;
-        }
-
-        .lencana b { display: block; font-size: 15px; }
-        .lencana span { color: #555; }
-        .lencana-1 { left: -36px; bottom: 60px; }
-        .lencana-2 { right: -26px; top: 40px; animation-delay: 2s; background: var(--hitam); color: var(--putih); border: 1px solid var(--garis); }
-        .lencana-2 span { color: var(--pudar); }
-
-        /* stempel berputar */
-        .stempel {
-            position: absolute;
-            left: -50px;
-            top: -40px;
-            width: 110px;
-            height: 110px;
-            z-index: 2;
-            animation: putar 14s linear infinite;
-        }
-
-        .stempel text { font-size: 10.5px; font-weight: 700; letter-spacing: 3.2px; fill: var(--putih); }
-
-        /* ---------- teks berjalan ---------- */
-        .pita {
-            background: var(--merah);
-            padding: 20px 0;
-            overflow: hidden;
-            transform: rotate(-1.5deg);
-            margin: -10px -20px;
-            position: relative;
-            z-index: 3;
-        }
-
-        .pita-isi {
-            display: flex;
-            width: max-content;
-            animation: jalan 30s linear infinite;
-        }
-
-        .pita span {
-            display: flex;
-            align-items: center;
-            gap: 36px;
-            padding-right: 36px;
-            font-size: 26px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: -.5px;
-            white-space: nowrap;
-        }
-
-        .pita span::after { content: "✦"; font-size: 18px; }
-
-        /* ---------- TENTANG ---------- */
-        .tentang-isi { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
-
-        .pernyataan {
-            font-size: 34px;
-            font-weight: 700;
-            line-height: 1.3;
-            letter-spacing: -.8px;
-        }
-
-        .pernyataan span { color: var(--redup); }
-        .tentang-teks p { color: var(--pudar); font-size: 16px; margin-bottom: 18px; }
-        .tentang-teks p b { color: var(--putih); font-weight: 600; }
-
-        .info {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: var(--garis);
-            border: 1px solid var(--garis);
-            border-radius: 16px;
-            overflow: hidden;
-            margin-top: 30px;
-        }
-
-        .info div { background: var(--hitam); padding: 18px; }
-        .info span { display: block; font-size: 12px; color: var(--redup); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-        .info b { font-weight: 600; font-size: 15px; }
-
-        /* perjalanan belajar */
-        .perjalanan { margin-top: 90px; }
-        .perjalanan h3 { font-size: 22px; font-weight: 700; margin-bottom: 28px; }
-
-        .langkah-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 14px;
-        }
-
-        .langkah {
-            position: relative;
-            padding: 22px;
-            border: 1px solid var(--garis);
-            border-radius: 16px;
-            background: var(--hitam-2);
-            transition: .3s;
-            opacity: 0;
-        }
-
-        .tampil .langkah { animation: muncul .6s both; animation-delay: calc(var(--i) * 70ms); }
-        .langkah:hover { border-color: var(--merah); transform: translateY(-4px); }
-        .langkah .no { font-size: 13px; font-weight: 700; color: var(--merah); margin-bottom: 10px; }
-        .langkah b { display: block; font-size: 16px; font-weight: 600; line-height: 1.35; }
-        .langkah.baru { background: var(--merah); border-color: var(--merah); }
-        .langkah.baru .no { color: #fff; opacity: .8; }
-
-        /* ---------- KEAHLIAN ---------- */
-        .bagian-abu { background: var(--hitam-2); }
-
-        .keahlian-isi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-
-        .grup {
-            padding: 30px 26px;
-            border: 1px solid var(--garis);
-            border-radius: 20px;
-            background: var(--hitam);
-            transition: .35s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .grup::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: var(--merah);
-            transform: translateY(101%);
-            transition: transform .45s cubic-bezier(.2, .8, .2, 1);
-            z-index: 0;
-        }
-
-        .grup > * { position: relative; z-index: 1; }
-        .grup:hover::before { transform: none; }
-        .grup:hover { border-color: var(--merah); }
-
-        .grup .ikon {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            background: rgba(225, 29, 46, .12);
-            color: var(--merah);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 22px;
-            transition: .35s;
-        }
-
-        .grup .ikon svg { width: 24px; height: 24px; }
-        .grup:hover .ikon { background: rgba(255, 255, 255, .18); color: #fff; }
-        .grup h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
-        .grup p { color: var(--pudar); font-size: 14px; margin-bottom: 20px; transition: .35s; }
-        .grup:hover p { color: rgba(255, 255, 255, .85); }
-
-        .pil-list { display: flex; flex-wrap: wrap; gap: 6px; }
-
-        .pil {
-            font-size: 13px;
-            font-weight: 500;
-            padding: 6px 12px;
-            border-radius: 50px;
-            border: 1px solid #333;
-            transition: .35s;
-        }
-
-        .grup:hover .pil { border-color: rgba(255, 255, 255, .4); }
-
-        /* ---------- PROYEK ---------- */
-        .proyek-kepala { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 40px; }
-        .proyek-kepala .judul-bagian { margin-bottom: 0; }
-
-        .filter { display: flex; flex-wrap: wrap; gap: 8px; }
-
-        .filter button {
-            font: inherit;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--pudar);
-            background: transparent;
-            border: 1px solid var(--garis);
-            padding: 9px 18px;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: .25s;
-        }
-
-        .filter button:hover { color: var(--putih); border-color: #444; }
-        .filter button.aktif { background: var(--putih); color: var(--hitam); border-color: var(--putih); }
-
-        .proyek-isi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-
-        .proyek {
-            display: flex;
-            flex-direction: column;
-            border-radius: 20px;
-            background: var(--kartu);
-            border: 1px solid var(--garis);
-            overflow: hidden;
-            transition: transform .4s, border-color .4s;
-            animation: muncul .6s both;
-            animation-delay: calc(var(--i) * 80ms);
-        }
-
-        .proyek:hover { transform: translateY(-8px); border-color: var(--merah); }
-
-        .layar { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--hitam-2); }
-
-        .layar img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top;
-            transition: transform .7s cubic-bezier(.2, .8, .2, 1);
-        }
-
-        .proyek:hover .layar img { transform: scale(1.07); }
-
-        /* pengganti kalau screenshot belum ada */
-        .layar-kosong {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background:
-                radial-gradient(circle at 30% 20%, rgba(225, 29, 46, .35), transparent 60%),
-                linear-gradient(135deg, #1c1c1c, #0d0d0d);
-            transition: transform .7s;
-        }
-
-        .layar-kosong span {
-            font-size: 64px;
-            font-weight: 800;
-            letter-spacing: -2px;
-            color: transparent;
-            -webkit-text-stroke: 1.5px rgba(255, 255, 255, .35);
-        }
-
-        .proyek:hover .layar-kosong { transform: scale(1.07); }
-
-        .nomor {
-            position: absolute;
-            top: 14px; left: 14px;
-            z-index: 1;
-            font-size: 12px;
-            font-weight: 700;
-            background: rgba(10, 10, 10, .75);
-            backdrop-filter: blur(6px);
-            padding: 5px 10px;
-            border-radius: 50px;
-        }
-
-        .proyek-teks { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
-        .kategori { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--merah); margin-bottom: 8px; }
-        .proyek-teks h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
-        .proyek-teks p { color: var(--pudar); font-size: 14px; margin-bottom: 18px; }
-        .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
-        .tag { font-size: 12px; font-weight: 500; padding: 4px 11px; border-radius: 50px; background: #222; color: #d4d4d4; }
-
-        .tautan { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-
-        .tautan a {
-            font-size: 13px;
-            font-weight: 600;
-            text-decoration: none;
-            padding: 8px 14px;
-            border-radius: 50px;
-            border: 1px solid #333;
-            transition: .25s;
-        }
-
-        .tautan a:hover { background: var(--merah); border-color: var(--merah); }
-        .tautan .belum { font-size: 13px; color: var(--redup); }
-
-        /* ---------- KONTAK ---------- */
-        .kontak-kotak {
-            position: relative;
-            border-radius: 32px;
-            background: var(--merah);
-            padding: 80px 60px;
-            overflow: hidden;
-        }
-
-        .kontak-kotak::before {
-            content: "";
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            right: -150px;
-            bottom: -250px;
-            border-radius: 50%;
-            border: 70px solid rgba(0, 0, 0, .12);
-        }
-
-        .kontak-kotak > * { position: relative; }
-        .kontak-kotak .label { color: #fff; }
-        .kontak-kotak .label::before { background: #fff; }
-
-        .kontak-kotak h2 {
-            font-size: 64px;
-            font-weight: 800;
-            line-height: 1.02;
-            letter-spacing: -2.5px;
-            max-width: 700px;
-            margin-bottom: 22px;
-        }
-
-        .kontak-kotak > p { max-width: 480px; color: rgba(255, 255, 255, .85); margin-bottom: 36px; }
-
-        .email-besar {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            background: var(--hitam);
-            color: #fff;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: 600;
-            padding: 18px 30px;
-            border-radius: 50px;
-            transition: .3s;
-            word-break: break-all;
-        }
-
-        .email-besar:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0, 0, 0, .35); }
-
-        .sosmed { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-
-        .sosmed a {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            padding: 10px 18px;
-            border-radius: 50px;
-            border: 1px solid rgba(255, 255, 255, .45);
-            transition: .25s;
-        }
-
-        .sosmed a:hover { background: #fff; color: var(--merah); border-color: #fff; }
-        .sosmed svg { width: 17px; height: 17px; }
-
-        footer { padding: 30px 24px; }
-
-        .footer-isi {
-            max-width: 1160px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            font-size: 13px;
-            color: var(--redup);
-        }
-
-        .ke-atas { text-decoration: none; color: var(--pudar); }
-        .ke-atas:hover { color: var(--merah); }
-
-        /* ---------- RESPONSIF ---------- */
-        @media (max-width: 1000px) {
-            .beranda-isi, .tentang-isi { grid-template-columns: 1fr; }
-            .foto-wrap { max-width: 330px; margin-top: 30px; }
-            .keahlian-isi { grid-template-columns: repeat(2, 1fr); }
-            .proyek-isi { grid-template-columns: repeat(2, 1fr); }
-            .nama { font-size: 76px; }
-        }
-
-        @media (max-width: 640px) {
-            header, header.solid { padding: 10px 16px; }
-            .logo img { width: 36px; height: 36px; }
-            nav a:not(.nav-tombol) { display: none; }
-            section { padding: 90px 16px; }
-            .nama { font-size: 54px; letter-spacing: -2px; }
-            .peran { font-size: 17px; }
-            .angka { gap: 28px; }
-            .angka b { font-size: 30px; }
-            .foto-wrap { max-width: 270px; }
-            .lencana-1 { left: -12px; }
-            .lencana-2 { right: -8px; }
-            .stempel { left: -20px; top: -30px; width: 86px; height: 86px; }
-            .pita span { font-size: 19px; gap: 24px; padding-right: 24px; }
-            .judul-bagian h2 { font-size: 34px; letter-spacing: -1px; }
-            .pernyataan { font-size: 25px; }
-            .info { grid-template-columns: 1fr; }
-            .keahlian-isi, .proyek-isi { grid-template-columns: 1fr; }
-            .kontak-kotak { padding: 50px 24px; border-radius: 24px; }
-            .kontak-kotak h2 { font-size: 40px; letter-spacing: -1.5px; }
-            .email-besar { font-size: 15px; padding: 15px 22px; }
-        }
-
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-            .reveal { opacity: 1; transform: none; }
         }
     </style>
 </head>
 
-<body>
+<body class="terkunci">
 
     <div id="root"></div>
     <noscript><p style="padding:40px">Aktifkan JavaScript untuk melihat portofolio ini.</p></noscript>
@@ -730,15 +443,17 @@
     <script type="text/babel" data-presets="react">
         const { useState, useEffect, useRef } = React;
 
+
         /* =====================================================
            DATA — edit bagian ini untuk mengubah isi portofolio
            ===================================================== */
 
         const KONTAK = {
             email: 'nswaawa31@gmail.com',
+            github: 'https://github.com/nswaawa',
             linkedin: 'https://www.linkedin.com/in/nasywa-rosyidi-764047432/',
-            instagram: 'https://www.instagram.com/instagramreal_nswa07/',
-            github: '', // isi link GitHub kamu, contoh: 'https://github.com/username'
+            instagram: 'https://www.instagram.com/real_nswa07/',
+            tiktok: 'https://www.tiktok.com/@realnaswa',
         };
 
         /*
@@ -751,36 +466,62 @@
         */
         const PROYEK = [
             {
-                judul: 'Budgeting',
-                kategori: 'web',
-                deskripsi: 'Aplikasi pencatatan pemasukan dan pengeluaran untuk mengatur keuangan pribadi.',
-                tag: ['PHP', 'MySQL'],
-                gambar: 'img/proyek/budgeting.png',
-                demo: '', kode: '', video: '',
+                judul: 'Dunia Pintar 3D',
+                kategori: 'game',
+                deskripsi: 'Pulau 3D berisi 20 portal game edukasi dengan 6 jenis permainan, dari obby lompat sampai labirin huruf. Bisa main bareng teman lewat kode room.',
+                tag: ['JavaScript', 'Three.js', 'Multiplayer'],
+                gambar: 'img/proyek/game-3d-pintar.png',
+                demo: 'https://claude.ai/artifact/UkDAFWVwtV4Jm1qkevtqfS',
+                kode: '', video: '',
             },
             {
-                judul: 'Monitoring Hafalan Santri',
-                kategori: 'web',
-                deskripsi: "Sistem untuk mencatat dan memantau perkembangan hafalan Al-Qur'an santri.",
-                tag: ['Laravel', 'MySQL'],
-                gambar: 'img/proyek/hafalan-santri.png',
-                demo: '', kode: '', video: '',
+                judul: 'Blok Tembak Edu',
+                kategori: 'game',
+                deskripsi: 'Game tembak 3D multiplayer hingga 10 pemain. Peluru habis? Jawab soal untuk isi ulang. Ada kustom karakter dan mode latihan lawan bot.',
+                tag: ['JavaScript', 'Three.js', 'Multiplayer'],
+                gambar: 'img/proyek/blok-tembak.png',
+                demo: 'https://gametembak-sand.vercel.app/',
+                kode: '', video: '',
             },
             {
                 judul: 'E-Report Layanan Pengaduan',
                 kategori: 'web',
-                deskripsi: 'Platform untuk mengirim laporan pengaduan dan memantau status penanganannya.',
-                tag: ['Laravel', 'MySQL'],
+                deskripsi: 'Aplikasi pengaduan online: pengguna mengirim laporan, admin memproses dan memperbarui status penanganannya.',
+                tag: ['Laravel', 'Blade', 'MySQL'],
                 gambar: 'img/proyek/e-report.png',
-                demo: '', kode: '', video: '',
+                demo: '',
+                kode: 'https://github.com/nswaawa/e-report',
+                video: '',
             },
             {
-                judul: 'Web SKL',
+                judul: 'TPA Al-Ikhlash — Monitoring Murid',
                 kategori: 'web',
-                deskripsi: 'Website untuk pengecekan dan penerbitan Surat Keterangan Lulus secara online.',
-                tag: ['PHP', 'MySQL'],
+                deskripsi: 'Sistem laporan dan monitoring murid TPA untuk mencatat perkembangan hafalan anak.',
+                tag: ['HTML', 'CSS', 'JavaScript'],
+                gambar: 'img/proyek/hafalan-santri.png',
+                demo: 'https://tpa-alikhlash-pusparaya.vercel.app',
+                kode: 'https://github.com/nswaawa/project-1',
+                video: '',
+            },
+            {
+                judul: 'Web SKL Santri',
+                kategori: 'web',
+                deskripsi: 'Dashboard pemantauan syarat kelulusan santri: data santri, target IT & non-akademik, input lomba, mengajar, dan tugas pekanan.',
+                tag: ['HTML', 'CSS', 'JavaScript'],
                 gambar: 'img/proyek/web-skl.png',
-                demo: '', kode: '', video: '',
+                demo: '',
+                kode: 'https://github.com/nswaawa/web-SKL',
+                video: '',
+            },
+            {
+                judul: 'My Money — Budgeting',
+                kategori: 'web',
+                deskripsi: 'Aplikasi pencatatan pemasukan dan pengeluaran untuk mengatur keuangan pribadi.',
+                tag: ['PHP', 'MySQL'],
+                gambar: 'img/proyek/budgeting.png',
+                demo: '',
+                kode: '', // repo github.com/nswaawa/my-money-nasywa belum bisa dibuka publik
+                video: '',
             },
             {
                 judul: 'Sistem Perpustakaan',
@@ -796,23 +537,9 @@
                 deskripsi: 'Website yang sedang kamu lihat sekarang, dibangun dari nol dengan React.',
                 tag: ['React', 'CSS'],
                 gambar: 'img/proyek/portofolio.png',
-                demo: '', kode: '', video: '',
-            },
-            {
-                judul: 'Blok Tembak',
-                kategori: 'game',
-                deskripsi: 'Game tembak blok sederhana yang bisa dimainkan langsung di browser.',
-                tag: ['JavaScript'],
-                gambar: 'img/proyek/blok-tembak.png',
-                demo: '', kode: '', video: '',
-            },
-            {
-                judul: 'Game 3D Pintar',
-                kategori: 'game',
-                deskripsi: 'Game 3D edukatif yang menggabungkan permainan dengan kuis pengetahuan.',
-                tag: ['JavaScript'],
-                gambar: 'img/proyek/game-3d-pintar.png',
-                demo: '', kode: '', video: '',
+                demo: 'https://portofolio-lovat-omega.vercel.app',
+                kode: 'https://github.com/nswaawa/portofolio',
+                video: '',
             },
             {
                 judul: 'Asisten AI WhatsApp', // nama sementara
@@ -825,6 +552,80 @@
         ];
 
         const NAMA_KATEGORI = { web: 'Website', game: 'Game', ai: 'AI & Otomasi' };
+
+        /*
+           Galeri karya desain (masa SMA), dikelompokkan per tools.
+           Gambar disimpan di img/karya/<folder>/01.jpg, 02.jpg, dst.
+           Untuk menambah karya: simpan gambar dengan nomor berikutnya, lalu naikkan "jumlah".
+        */
+        const KELOMPOK_KARYA = [
+            { id: 'figma',      nama: 'Figma',      jumlah: 18 },
+            { id: 'desain-apk', nama: 'Desain APK', jumlah: 11 },
+            { id: 'canva',      nama: 'Canva',      jumlah: 13 },
+            { id: 'photoshop',  nama: 'Photoshop',  jumlah: 3 },
+            { id: 'blender',    nama: 'Blender 3D', jumlah: 11 },
+            { id: 'feed-ig',    nama: 'Feed IG',    jumlah: 4 },
+            { id: 'poster',     nama: 'Poster',     jumlah: 4 },
+            { id: 'web',        nama: 'Web',        jumlah: 1 },
+        ];
+
+        // Karya berupa video (diputar dari Google Drive saat dibuka)
+        const VIDEO_KARYA = {
+            'blender/02': '1YabHbG9UdUf5LRx_QrZ0P5dVmVU-I5Nf',
+            'blender/03': '1oBFS4SFvkWrrouzPZAi05jkH3Jr9jESn',
+            'web/01': '1lya53Td0oN_BStVYTDQfVd8zTchPg5Mi',
+        };
+
+        const KARYA = KELOMPOK_KARYA.flatMap((k) =>
+            Array.from({ length: k.jumlah }, (_, i) => {
+                const no = String(i + 1).padStart(2, '0');
+                return { kelompok: k.id, nama: k.nama, src: `img/karya/${k.id}/${no}.jpg`, video: VIDEO_KARYA[`${k.id}/${no}`] || null };
+            })
+        );
+
+        // Ikon dari devicon. putih: true = ikon gelap yang perlu dibalik warnanya
+        const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/';
+        const TECH_STACK = [
+            {
+                grup: 'Frontend',
+                item: [
+                    ['HTML', 'html5/html5-original.svg'],
+                    ['CSS', 'css3/css3-original.svg'],
+                    ['Tailwind', 'tailwindcss/tailwindcss-original.svg'],
+                    ['JavaScript', 'javascript/javascript-original.svg'],
+                    ['Three.js', 'threejs/threejs-original.svg', true],
+                    ['React', 'react/react-original.svg'],
+                ],
+            },
+            {
+                grup: 'Backend & Database',
+                item: [
+                    ['PHP', 'php/php-original.svg'],
+                    ['Laravel', 'laravel/laravel-original.svg'],
+                    ['MySQL', 'mysql/mysql-original.svg'],
+                    ['C++', 'cplusplus/cplusplus-original.svg'],
+                ],
+            },
+            {
+                grup: 'Tools',
+                item: [
+                    ['Git', 'git/git-original.svg'],
+                    ['GitHub', 'github/github-original.svg', true],
+                    ['Vercel', 'vercel/vercel-original.svg', true],
+                    ['VS Code', 'vscode/vscode-original.svg'],
+                    ['n8n', ''],
+                ],
+            },
+            {
+                grup: 'Desain (bekal SMA)',
+                item: [
+                    ['Figma', 'figma/figma-original.svg'],
+                    ['Canva', 'canva/canva-original.svg'],
+                    ['Photoshop', 'photoshop/photoshop-original.svg'],
+                    ['Blender', 'blender/blender-original.svg'],
+                ],
+            },
+        ];
 
         // Urutan materi yang sudah dipelajari (dari awal sampai terbaru)
         const PERJALANAN = [
@@ -841,41 +642,88 @@
             'Laravel Eloquent Relationship',
         ];
 
-        const KEAHLIAN = [
+        const PENGALAMAN = [
             {
-                judul: 'Frontend',
-                deskripsi: 'Membangun tampilan web yang rapi dan responsif.',
-                item: ['HTML', 'CSS', 'Tailwind', 'JavaScript', 'DOM'],
-                ikon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg>,
+                peran: 'Ketua Acara Mission Impossible 2026',
+                tempat: "Ma'had Tahfidz IDN Akhwat",
+                waktu: 'Mei 2026',
+                deskripsi: 'Memimpin kegiatan kewirausahaan untuk ±24 santri SMP–SMA: menyusun proposal, rundown, pembagian kelompok, dan target penjualan, sekaligus mengurus media acara.',
             },
             {
-                judul: 'Backend',
-                deskripsi: 'Mengolah logika aplikasi dan alur data.',
-                item: ['PHP', 'Laravel', 'Eloquent'],
-                ikon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="7" rx="2" /><rect x="2" y="14" width="20" height="7" rx="2" /><path d="M6 6.5h.01M6 17.5h.01" /></svg>,
+                peran: 'Media IDN — Dokumentasi & Konten',
+                tempat: 'IDN Gunung Putri · Pengabdian',
+                waktu: 'Nov 2025 – 2026',
+                deskripsi: 'Mengelola dokumentasi dan konten harian santri. Aktif di IDN Juara (persiapan lomba SKL dan pendampingan santri) serta IDN Book (revisi karya santri dan koordinasi cetak buku).',
             },
             {
-                judul: 'Database',
-                deskripsi: 'Merancang tabel, relasi, dan query data.',
-                item: ['MySQL', 'Relasi Tabel'],
-                ikon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5" /><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3" /></svg>,
+                peran: 'Backup Pengajar IT',
+                tempat: 'IDN',
+                waktu: 'Nov 2025',
+                deskripsi: 'Menggantikan guru IT untuk mengajar santri membuat ID card, poster, dan infografis dengan Canva dan tools desain lain.',
             },
             {
-                judul: 'Tools & Lainnya',
-                deskripsi: 'Pendukung kerja dan eksplorasi.',
-                item: ['Git', 'C++', 'n8n', 'Figma', 'Canva'],
-                ikon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>,
+                peran: 'Musyrifah Asrama',
+                tempat: 'IDN',
+                waktu: 'Jul – Okt 2025',
+                deskripsi: 'Membimbing santri asrama dan mengajar kelas malam.',
             },
         ];
 
-        const PITA = ['Laravel', 'PHP', 'MySQL', 'JavaScript', 'Tailwind', 'HTML & CSS', 'C++', 'n8n', 'Figma'];
+        const PENDIDIKAN = [
+            ['Politeknik IDN', 'Rekayasa Perangkat Lunak', '2026 – sekarang'],
+            ['SMA IDN', 'Bekasi · HSI · Gunung Putri', '2023 – 2026'],
+            ['SMP IDN Cileungsi', '', '2020 – 2023'],
+            ['SDIT Cahaya Sunnah', '', '2012 – 2020'],
+        ];
+
+        const PERAN = ['Web Developer', 'Mahasiswi RPL', 'Laravel Enthusiast', 'Game Maker'];
+
+
+        /* =====================================================
+           IKON
+           ===================================================== */
+
+        const Ikon = {
+            github: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>,
+            linkedin: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>,
+            instagram: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" /></svg>,
+            tiktok: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 12a4 4 0 1 0 4 4V2c.5 2.5 2.5 4.5 5 5" /></svg>,
+            email: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg>,
+            user: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>,
+            pesan: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>,
+            topi: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>,
+            koper: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>,
+            kode: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6" /></svg>,
+            kuas: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="13.5" cy="6.5" r="1.5" /><circle cx="17.5" cy="10.5" r="1.5" /><circle cx="8.5" cy="7.5" r="1.5" /><circle cx="6.5" cy="12.5" r="1.5" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.75 1.5-1.5 0-.4-.15-.75-.4-1.03-.25-.28-.4-.63-.4-1.03 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z" /></svg>,
+            lapis: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5z" /><path d="m2 17 10 5 10-5M2 12l10 5 10-5" /></svg>,
+            buku: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z" /><path d="M20 17v4H6.5A2.5 2.5 0 0 1 4 18.5" /></svg>,
+            sebelum: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM9.5 12 18 6v12z" /></svg>,
+            sesudah: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" /></svg>,
+            play: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>,
+        };
+
+        // Ikon tambahan untuk navigasi
+        Object.assign(Ikon, {
+            rumah: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg>,
+            roket: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></svg>,
+            bintang: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" /></svg>,
+            menu: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>,
+            silang: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>,
+        });
+
+        // Teks mengetik: bagian pertama berwarna merah, sisanya putih
+        const KALIMAT = [
+            ['Web', ' Developer'],
+            ['Mahasiswi', ' RPL'],
+            ['Laravel', ' Enthusiast'],
+            ['Game', ' Maker'],
+        ];
 
 
         /* =====================================================
            KOMPONEN BANTU
            ===================================================== */
 
-        // Elemen muncul halus saat di-scroll
         function Reveal({ children, delay = 0, className = '' }) {
             const ref = useRef(null);
             const [tampil, setTampil] = useState(false);
@@ -883,7 +731,7 @@
             useEffect(() => {
                 const io = new IntersectionObserver(([e]) => {
                     if (e.isIntersecting) { setTampil(true); io.disconnect(); }
-                }, { threshold: 0.15 });
+                }, { threshold: 0.12 });
                 io.observe(ref.current);
                 return () => io.disconnect();
             }, []);
@@ -895,22 +743,16 @@
             );
         }
 
-        // Huruf-huruf nama naik satu per satu
-        function TeksNaik({ teks, mulai = 0 }) {
-            return teks.split('').map((h, i) => (
-                <span key={i} className="huruf" style={{ animationDelay: (mulai + i * 40) + 'ms' }}>
-                    {h === ' ' ? ' ' : h}
-                </span>
-            ));
-        }
-
-        // Angka yang menghitung naik
-        function Hitung({ sampai, akhiran = '' }) {
+        function Hitung({ sampai }) {
+            const ref = useRef(null);
             const [n, setN] = useState(0);
 
             useEffect(() => {
-                let mulai = null, id;
-                const tunda = setTimeout(() => {
+                let id;
+                const io = new IntersectionObserver(([e]) => {
+                    if (!e.isIntersecting) return;
+                    io.disconnect();
+                    let mulai = null;
                     const langkah = (t) => {
                         if (!mulai) mulai = t;
                         const p = Math.min((t - mulai) / 1400, 1);
@@ -918,121 +760,453 @@
                         if (p < 1) id = requestAnimationFrame(langkah);
                     };
                     id = requestAnimationFrame(langkah);
-                }, 1200);
-                return () => { clearTimeout(tunda); cancelAnimationFrame(id); };
+                });
+                io.observe(ref.current);
+                return () => { io.disconnect(); cancelAnimationFrame(id); };
             }, [sampai]);
 
-            return <b>{n}{akhiran}</b>;
+            return <b ref={ref}>{n}</b>;
         }
 
-        const Panah = () => <span className="panah">→</span>;
+        function KetikBerganti() {
+            const [index, setIndex] = useState(0);
+            const [panjang, setPanjang] = useState(0);
+            const [hapus, setHapus] = useState(false);
+
+            const [warna, sisa] = KALIMAT[index];
+            const penuh = warna + sisa;
+
+            useEffect(() => {
+                let jeda = hapus ? 40 : 95;
+                if (!hapus && panjang === penuh.length) jeda = 1900;
+                if (hapus && panjang === 0) jeda = 350;
+
+                const t = setTimeout(() => {
+                    if (!hapus && panjang === penuh.length) setHapus(true);
+                    else if (hapus && panjang === 0) { setHapus(false); setIndex((index + 1) % KALIMAT.length); }
+                    else setPanjang(panjang + (hapus ? -1 : 1));
+                }, jeda);
+                return () => clearTimeout(t);
+            }, [panjang, hapus, index]);
+
+            return (
+                <>
+                    Seorang <span className="merah">{warna.slice(0, panjang)}</span>
+                    {sisa.slice(0, Math.max(0, panjang - warna.length))}
+                    <span className="kursor"></span>
+                </>
+            );
+        }
+
+
+        /* =====================================================
+           OPENING — loading lalu melesat (warp) ke luar angkasa
+           ===================================================== */
+
+        function Opening({ onSelesai }) {
+            const canvasRef = useRef(null);
+            const [persen, setPersen] = useState(0);
+            const [fase, setFase] = useState('muat'); // muat → warp → hilang
+            const faseRef = useRef('muat');
+
+            const gantiFase = (f) => { faseRef.current = f; setFase(f); };
+
+            const lewati = () => {
+                if (faseRef.current === 'hilang') return;
+                gantiFase('hilang');
+                setTimeout(onSelesai, 900);
+            };
+
+            // Persentase loading
+            useEffect(() => {
+                let id, mulai = null;
+                const jalan = (t) => {
+                    if (!mulai) mulai = t;
+                    const p = Math.min((t - mulai) / 2400, 1);
+                    setPersen(Math.round(p * 100));
+                    if (p < 1) id = requestAnimationFrame(jalan);
+                    else if (faseRef.current === 'muat') {
+                        gantiFase('warp');
+                        setTimeout(lewati, 1500);
+                    }
+                };
+                id = requestAnimationFrame(jalan);
+                return () => cancelAnimationFrame(id);
+            }, []);
+
+            // Bintang yang melesat dari tengah layar
+            useEffect(() => {
+                const c = canvasRef.current, ctx = c.getContext('2d');
+                let w, h, id;
+                const ukur = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
+                ukur();
+                addEventListener('resize', ukur);
+
+                const bintang = Array.from({ length: 420 }, () => ({
+                    x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2, z: Math.random(),
+                    merah: Math.random() < 0.25,
+                }));
+                let laju = 0.0015;
+
+                const gambar = () => {
+                    const warp = faseRef.current !== 'muat';
+                    laju += ((warp ? 0.045 : 0.0015) - laju) * 0.05;
+                    ctx.fillStyle = warp ? 'rgba(0,0,0,.25)' : '#000';
+                    ctx.fillRect(0, 0, w, h);
+                    const cx = w / 2, cy = h / 2, skala = Math.max(w, h) * 0.5;
+
+                    for (const b of bintang) {
+                        const zLama = b.z;
+                        b.z -= laju;
+                        if (b.z <= 0.02) { b.x = (Math.random() - 0.5) * 2; b.y = (Math.random() - 0.5) * 2; b.z = 1; continue; }
+                        const x = cx + (b.x / b.z) * skala, y = cy + (b.y / b.z) * skala;
+                        const xl = cx + (b.x / zLama) * skala, yl = cy + (b.y / zLama) * skala;
+                        const terang = 1 - b.z;
+                        ctx.strokeStyle = b.merah ? `rgba(255,77,94,${terang})` : `rgba(255,255,255,${terang})`;
+                        ctx.lineWidth = terang * 2.2;
+                        ctx.beginPath(); ctx.moveTo(xl, yl); ctx.lineTo(x, y); ctx.stroke();
+                    }
+                    id = requestAnimationFrame(gambar);
+                };
+                gambar();
+                return () => { cancelAnimationFrame(id); removeEventListener('resize', ukur); };
+            }, []);
+
+            return (
+                <div className={`opening ${fase}`} onClick={lewati}>
+                    <canvas ref={canvasRef}></canvas>
+                    <div className="opening-isi">
+                        <div className="cincin"></div>
+                        <b>{persen}%</b>
+                        <p>Menyiapkan semesta Nasywa...</p>
+                        <small>KLIK UNTUK LEWATI</small>
+                    </div>
+                </div>
+            );
+        }
+
+
+        /* =====================================================
+           SEMESTA — bintang, bintang jatuh, partikel kursor,
+           dan mini game tembak meteor (klik meteornya!)
+           ===================================================== */
+
+        function Semesta({ gameAktif, onSkor }) {
+            const canvasRef = useRef(null);
+            const gameRef = useRef(gameAktif);
+            gameRef.current = gameAktif;
+
+            useEffect(() => {
+                const c = canvasRef.current, ctx = c.getContext('2d');
+                let w, h, id;
+                const ukur = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
+                ukur();
+                addEventListener('resize', ukur);
+
+                const layar = matchMedia('(pointer: fine)').matches;
+                const bintang = Array.from({ length: 260 }, () => ({
+                    x: Math.random(), y: Math.random(),
+                    r: Math.random() * 1.3 + 0.2,
+                    d: Math.random() * 0.6 + 0.1, // kedalaman (parallax)
+                    f: Math.random() * Math.PI * 2,
+                    merah: Math.random() < 0.12,
+                }));
+                let jatuh = [];
+                let meteor = [];
+                let pecahan = [];
+                let waktuMeteor = 0;
+
+                // Partikel yang mengikuti kursor
+                const mouse = { x: innerWidth * 0.7, y: innerHeight * 0.55, ada: false };
+                const kawanan = Array.from({ length: layar ? 34 : 0 }, (_, i) => ({
+                    x: mouse.x, y: mouse.y, vx: 0, vy: 0,
+                    sudut: (i / 34) * Math.PI * 2, jarak: 20 + Math.random() * 70, kec: 0.01 + Math.random() * 0.03,
+                }));
+                const gerak = (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.ada = true; };
+                addEventListener('pointermove', gerak);
+
+                // Statistik game
+                const skor = { skor: 0, hancur: 0, level: 1, nyawa: 100 };
+                const lapor = () => onSkor({ ...skor });
+
+                const tembak = (e) => {
+                    if (!gameRef.current) return;
+                    for (const m of meteor) {
+                        if (Math.hypot(e.clientX - m.x, e.clientY - m.y) < m.r + 14) {
+                            m.mati = true;
+                            for (let i = 0; i < 18; i++) {
+                                const a = Math.random() * Math.PI * 2, v = Math.random() * 4 + 1;
+                                pecahan.push({ x: m.x, y: m.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, umur: 1 });
+                            }
+                            skor.skor += 10 * skor.level;
+                            skor.hancur += 1;
+                            skor.level = 1 + Math.floor(skor.hancur / 8);
+                            lapor();
+                            break;
+                        }
+                    }
+                };
+                addEventListener('pointerdown', tembak);
+
+                let t = 0;
+                const gambar = () => {
+                    t += 1;
+                    ctx.clearRect(0, 0, w, h);
+                    const sy = scrollY;
+
+                    // Bintang dengan parallax saat scroll
+                    for (const b of bintang) {
+                        const y = (((b.y * h - sy * b.d * 0.35) % h) + h) % h;
+                        const kedip = 0.55 + Math.sin(t * 0.03 + b.f) * 0.45;
+                        ctx.fillStyle = b.merah ? `rgba(255,90,105,${kedip})` : `rgba(255,255,255,${kedip * 0.9})`;
+                        ctx.beginPath(); ctx.arc(b.x * w, y, b.r, 0, Math.PI * 2); ctx.fill();
+                    }
+
+                    // Bintang jatuh
+                    if (Math.random() < 0.012) jatuh.push({ x: Math.random() * w, y: Math.random() * h * 0.4, p: 0, a: Math.PI * (0.15 + Math.random() * 0.15) });
+                    jatuh = jatuh.filter((s) => s.p < 1);
+                    for (const s of jatuh) {
+                        s.p += 0.022;
+                        const panjang = 140, x = s.x + Math.cos(s.a) * s.p * 500, y = s.y + Math.sin(s.a) * s.p * 500;
+                        const g = ctx.createLinearGradient(x, y, x - Math.cos(s.a) * panjang, y - Math.sin(s.a) * panjang);
+                        g.addColorStop(0, `rgba(255,255,255,${1 - s.p})`);
+                        g.addColorStop(1, 'rgba(255,255,255,0)');
+                        ctx.strokeStyle = g; ctx.lineWidth = 1.5;
+                        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - Math.cos(s.a) * panjang, y - Math.sin(s.a) * panjang); ctx.stroke();
+                    }
+
+                    // Meteor (mini game)
+                    if (gameRef.current) {
+                        waktuMeteor -= 1;
+                        if (waktuMeteor <= 0 && meteor.length < 2 + skor.level) {
+                            waktuMeteor = Math.max(70, 220 - skor.level * 20);
+                            const r = 10 + Math.random() * 12;
+                            meteor.push({
+                                x: w * (0.3 + Math.random() * 0.8), y: -30, r,
+                                vx: -(0.6 + Math.random() * 0.8), vy: 0.8 + Math.random() * 0.6 + skor.level * 0.12,
+                                rot: 0, titik: Array.from({ length: 9 }, () => 0.75 + Math.random() * 0.3),
+                            });
+                        }
+                    }
+                    meteor = meteor.filter((m) => {
+                        if (m.mati) return false;
+                        if (m.y > h + 40 || m.x < -40) {
+                            if (gameRef.current) {
+                                skor.nyawa -= 10;
+                                if (skor.nyawa <= 0) Object.assign(skor, { skor: 0, hancur: 0, level: 1, nyawa: 100 });
+                                lapor();
+                            }
+                            return false;
+                        }
+                        return gameRef.current;
+                    });
+                    for (const m of meteor) {
+                        m.x += m.vx; m.y += m.vy; m.rot += 0.02;
+                        // ekor api
+                        const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 40, m.y - m.vy * 40);
+                        g.addColorStop(0, 'rgba(255,77,94,.55)');
+                        g.addColorStop(1, 'rgba(255,77,94,0)');
+                        ctx.strokeStyle = g; ctx.lineWidth = m.r * 1.2; ctx.lineCap = 'round';
+                        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 40, m.y - m.vy * 40); ctx.stroke();
+                        // batu
+                        ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.rot);
+                        ctx.beginPath();
+                        m.titik.forEach((k, i) => {
+                            const a = (i / m.titik.length) * Math.PI * 2;
+                            ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * m.r * k, Math.sin(a) * m.r * k);
+                        });
+                        ctx.closePath();
+                        ctx.fillStyle = '#2a2224'; ctx.fill();
+                        ctx.strokeStyle = 'rgba(255,120,130,.6)'; ctx.lineWidth = 1.2; ctx.stroke();
+                        ctx.restore();
+                    }
+                    pecahan = pecahan.filter((p) => p.umur > 0);
+                    for (const p of pecahan) {
+                        p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96; p.umur -= 0.025;
+                        ctx.fillStyle = `rgba(255,${80 + p.umur * 120},90,${p.umur})`;
+                        ctx.beginPath(); ctx.arc(p.x, p.y, 2.2 * p.umur + 0.5, 0, Math.PI * 2); ctx.fill();
+                    }
+
+                    // Partikel kursor: menyebar seperti tentakel cahaya
+                    if (kawanan.length) {
+                        const tx = mouse.ada ? mouse.x : w * 0.72 + Math.cos(t * 0.01) * 80;
+                        const ty = mouse.ada ? mouse.y : h * 0.6 + Math.sin(t * 0.013) * 60;
+                        for (const p of kawanan) {
+                            p.sudut += p.kec;
+                            const gx = tx + Math.cos(p.sudut) * p.jarak, gy = ty + Math.sin(p.sudut * 1.3) * p.jarak;
+                            p.vx = (p.vx + (gx - p.x) * 0.012) * 0.9;
+                            p.vy = (p.vy + (gy - p.y) * 0.012) * 0.9;
+                            p.x += p.vx; p.y += p.vy;
+                            ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 0.8;
+                            ctx.beginPath(); ctx.moveTo(tx, ty);
+                            ctx.quadraticCurveTo((tx + p.x) / 2 + p.vy * 6, (ty + p.y) / 2 - p.vx * 6, p.x, p.y);
+                            ctx.stroke();
+                            ctx.fillStyle = 'rgba(255,200,205,.85)';
+                            ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2); ctx.fill();
+                        }
+                        const g = ctx.createRadialGradient(tx, ty, 0, tx, ty, 18);
+                        g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,77,94,0)');
+                        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(tx, ty, 18, 0, Math.PI * 2); ctx.fill();
+                    }
+
+                    id = requestAnimationFrame(gambar);
+                };
+                gambar();
+
+                return () => {
+                    cancelAnimationFrame(id);
+                    removeEventListener('resize', ukur);
+                    removeEventListener('pointermove', gerak);
+                    removeEventListener('pointerdown', tembak);
+                };
+            }, []);
+
+            return <><div className="nebula"></div><canvas id="semesta" ref={canvasRef}></canvas></>;
+        }
+
+        function Hud({ data, aktif, setAktif }) {
+            if (!aktif) {
+                return (
+                    <div className="hud kaca tutup">
+                        <div className="hud-atas">
+                            <span>Game Meteor</span>
+                            <button onClick={() => setAktif(true)}>Main</button>
+                        </div>
+                    </div>
+                );
+            }
+            return (
+                <div className="hud kaca">
+                    <div className="hud-atas">
+                        <span>Game Meteor</span>
+                        <button onClick={() => setAktif(false)}>Matikan</button>
+                    </div>
+                    <div className="hud-baris"><span>Skor</span><b>{data.skor}</b></div>
+                    <div className="hud-baris"><span>Level</span><b>{data.level}</b></div>
+                    <div className="hud-baris"><span>Meteor hancur</span><b>{data.hancur}</b></div>
+                    <div className="nyawa"><i style={{ width: data.nyawa + '%' }}></i></div>
+                    <div className="hud-tips">Klik meteor yang jatuh untuk menembaknya.</div>
+                </div>
+            );
+        }
 
 
         /* =====================================================
            BAGIAN HALAMAN
            ===================================================== */
 
-        function Header() {
-            const [progres, setProgres] = useState(0);
-            const [aktif, setAktif] = useState('');
-            const [solid, setSolid] = useState(false);
-            const menu = [['tentang', 'Tentang'], ['keahlian', 'Keahlian'], ['proyek', 'Proyek']];
+        const MENU = [
+            ['beranda', 'Beranda', 'rumah'],
+            ['tentang', 'Tentang', 'user'],
+            ['proyek', 'Proyek', 'roket'],
+            ['keahlian', 'Keahlian', 'bintang'],
+            ['karya', 'Karya', 'kuas'],
+        ];
+
+        function Navigasi() {
+            const [gulir, setGulir] = useState(false);
+            const [aktif, setAktif] = useState('beranda');
+            const [buka, setBuka] = useState(false);
 
             useEffect(() => {
-                const cek = () => {
-                    const h = document.documentElement;
-                    setProgres(h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1));
-                    setSolid(h.scrollTop > 30);
-                    let a = '';
-                    ['tentang', 'keahlian', 'proyek', 'kontak'].forEach((id) => {
-                        const el = document.getElementById(id);
-                        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) a = id;
-                    });
-                    setAktif(a);
-                };
+                const cek = () => setGulir(scrollY > 30);
                 cek();
-                window.addEventListener('scroll', cek, { passive: true });
-                return () => window.removeEventListener('scroll', cek);
+                addEventListener('scroll', cek);
+
+                const io = new IntersectionObserver((daftar) => {
+                    daftar.forEach((e) => { if (e.isIntersecting) setAktif(e.target.id); });
+                }, { rootMargin: '-45% 0px -50% 0px' });
+                document.querySelectorAll('section[id]').forEach((s) => io.observe(s));
+
+                return () => { removeEventListener('scroll', cek); io.disconnect(); };
             }, []);
 
             return (
-                <>
-                    <div className="progres" style={{ transform: `scaleX(${progres})` }}></div>
-                    <header className={solid ? 'solid' : ''}>
-                        <div className="header-isi">
-                            <a href="#beranda" className="logo">
-                                <img src="img/NASYWA - LOGO NAMA.png" alt="Logo Nasywa" />
-                            </a>
-                            <nav>
-                                {menu.map(([id, teks]) => (
-                                    <a key={id} href={'#' + id} className={aktif === id ? 'aktif' : ''}>{teks}</a>
-                                ))}
-                                <a href="#kontak" className="nav-tombol">Hubungi Saya</a>
-                            </nav>
+                <nav className={gulir ? 'gulir' : ''}>
+                    <div className="wadah nav-isi">
+                        <a href="#beranda" className="logo"><img src="img/NASYWA - LOGO NAMA.png" alt="Nasywa" /></a>
+                        <div className={`nav-link ${buka ? 'buka' : ''}`}>
+                            {MENU.map(([id, teks, ikon]) => (
+                                <a key={id} href={'#' + id} className={aktif === id ? 'aktif' : ''} onClick={() => setBuka(false)}>{Ikon[ikon]}{teks}</a>
+                            ))}
                         </div>
-                    </header>
-                </>
+                        <div className="nav-kanan">
+                            <div className="nav-sos">
+                                <a href={KONTAK.github} target="_blank" rel="noreferrer" aria-label="GitHub">{Ikon.github}</a>
+                                <a href={KONTAK.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">{Ikon.linkedin}</a>
+                                <a href={KONTAK.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">{Ikon.instagram}</a>
+                            </div>
+                            <a href="#kontak" className="tombol-kecil">Kontak</a>
+                            <button className="burger" aria-label="Menu" onClick={() => setBuka(!buka)}>{buka ? Ikon.silang : Ikon.menu}</button>
+                        </div>
+                    </div>
+                </nav>
+            );
+        }
+
+        function Lanskap() {
+            return (
+                <div className="lanskap">
+                    <svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice">
+                        <defs>
+                            <linearGradient id="batu1" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stopColor="#1c0b0e" /><stop offset="1" stopColor="#060203" />
+                            </linearGradient>
+                            <linearGradient id="batu2" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stopColor="#120608" /><stop offset="1" stopColor="#030102" />
+                            </linearGradient>
+                            <linearGradient id="kristal" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stopColor="#ff7a86" /><stop offset=".5" stopColor="#e11d2e" /><stop offset="1" stopColor="#5a0710" />
+                            </linearGradient>
+                            <filter id="pendar"><feGaussianBlur stdDeviation="6" /></filter>
+                        </defs>
+                        {/* tebing belakang */}
+                        <path fill="url(#batu1)" opacity=".8" d="M0 340V170l60-40 30 20 50-90 40 70 30-10 50 60 70-30 40 40 60-70 50 50 40-20 70 60 60-40 50 30 40-90 30 60 60 20 50-40 70 50 40-30 60 40 50-70 40 60 60-10 50 50 40-30 70 40 50-60 40 70v120z" />
+                        {/* kristal merah bercahaya */}
+                        <g filter="url(#pendar)" opacity=".7">
+                            <path fill="#e11d2e" d="M200 300l14-80 12 80zM228 300l10-52 12 52zM1180 300l16-96 14 96zM1212 300l10-60 10 60z" />
+                        </g>
+                        <path fill="url(#kristal)" d="M200 300l14-80 12 80zM228 300l10-52 12 52zM186 300l8-38 8 38zM1180 300l16-96 14 96zM1212 300l10-60 10 60zM1164 300l8-42 9 42z" />
+                        {/* tanah depan */}
+                        <path fill="url(#batu2)" d="M0 340V270l80-20 60 18 90-28 70 22 110-30 80 26 90-12 100 22 80-30 90 24 110-18 70 20 90-26 100 22 80-14 70 18 70-10v76z" />
+                        <path fill="#e11d2e" opacity=".5" d="M0 340V330h1440v10z" />
+                    </svg>
+                </div>
             );
         }
 
         function Beranda() {
             return (
                 <section id="beranda">
-                    <div className="wadah beranda-isi">
+                    <div className="wadah hero">
                         <div>
-                            <p className="sapa"><i></i>Halo, saya</p>
-
-                            <h1 className="nama">
-                                <span className="baris"><TeksNaik teks="Nasywa" mulai={150} /></span>
-                                <span className="baris"><TeksNaik teks="Rosyidi" mulai={400} /><span className="huruf merah" style={{ animationDelay: '700ms' }}>.</span></span>
-                            </h1>
-
-                            <p className="peran">Web Developer &amp; Mahasiswi RPL</p>
-
-                            <p className="deskripsi">
-                                Saya membangun aplikasi web dengan PHP, Laravel, dan MySQL, mulai dari
-                                sistem informasi sampai game sederhana. Saat ini kuliah di Politeknik IDN.
+                            <span className="lencana">Hai, saya Nasywa!</span>
+                            <h1><KetikBerganti /></h1>
+                            <p className="hero-desk">
+                                Mahasiswi Rekayasa Perangkat Lunak di Politeknik IDN yang suka membangun website dan game
+                                dari ide sederhana menjadi produk yang benar-benar dipakai.
                             </p>
-
-                            <div className="tombol-grup">
-                                <a href="#proyek" className="tombol tombol-merah">Lihat Proyek <Panah /></a>
-                                <a href="#kontak" className="tombol tombol-garis">Hubungi Saya</a>
-                            </div>
-
-                            <div className="angka">
-                                <div><Hitung sampai={PROYEK.length} /><span>Proyek dibuat</span></div>
-                                <div><Hitung sampai={PERJALANAN.length} akhiran="+" /><span>Materi dipelajari</span></div>
-                                <div><b>2026</b><span>Mulai belajar</span></div>
+                            <div className="hero-aksi">
+                                <a href="#kontak" className="tombol tombol-merah">Ayo Ngobrol <span className="panah">→</span></a>
+                                <a href="#proyek" className="tombol tombol-garis">Lihat Proyek</a>
                             </div>
                         </div>
 
-                        <div className="foto-wrap">
-                            <svg className="stempel" viewBox="0 0 110 110" aria-hidden="true">
-                                <defs><path id="lingkar" d="M55,55 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" /></defs>
-                                <circle cx="55" cy="55" r="54" fill="#e11d2e" />
-                                <text><textPath href="#lingkar">WEB DEVELOPER • RPL • IDN •</textPath></text>
-                                <circle cx="55" cy="55" r="6" fill="#fff" />
-                            </svg>
-                            <div className="foto-blok"></div>
-                            <div className="foto">
-                                <img src="img/ChatGPT Image 24 Agu 2026, 13.11.55.png" alt="Foto Nasywa Rosyidi" />
+                        <div className="orbit-wadah">
+                            <div className="orbit dua"><span className="bulan"></span></div>
+                            <div className="orbit"><span className="bulan"></span></div>
+                            <div className="melayang">
+                                <div className="planet"><img src="img/nasywa.png" alt="Foto Nasywa Rosyidi" /></div>
+                                <div className="cincin-planet"></div>
                             </div>
-                            <div className="lencana lencana-1"><b>Politeknik IDN</b><span>Rekayasa Perangkat Lunak</span></div>
-                            <div className="lencana lencana-2"><b>{PROYEK.length}+ Proyek</b><span>web, game &amp; AI</span></div>
+                            <div className="label-orbit kaca a"><i></i>{PROYEK.length} proyek</div>
+                            <div className="label-orbit kaca b"><i></i>Laravel · React</div>
                         </div>
                     </div>
+
+                    <Lanskap />
+                    <a href="#tentang" className="gulir-bawah"><span></span>Gulir</a>
                 </section>
-            );
-        }
-
-        function Pita() {
-            const isi = [...PITA, ...PITA];
-            return (
-                <div className="pita" aria-hidden="true">
-                    <div className="pita-isi">
-                        {isi.map((t, i) => <span key={i}>{t}</span>)}
-                    </div>
-                </div>
             );
         }
 
@@ -1040,89 +1214,90 @@
             return (
                 <section id="tentang">
                     <div className="wadah">
-                        <Reveal className="judul-bagian">
-                            <p className="label">Tentang Saya</p>
-                            <h2>Belajar dengan cara<br /><span className="merah">membangun.</span></h2>
+                        <Reveal className="judul-besar">
+                            <span className="kecil">Kenalan dulu</span>
+                            <h2>Tentang Saya</h2>
                         </Reveal>
 
-                        <div className="tentang-isi">
+                        <div className="tentang-atas">
                             <Reveal>
-                                <p className="pernyataan">
-                                    Saya suka mengubah ide menjadi aplikasi yang benar-benar <span>bisa dipakai orang</span>, dari
-                                    sistem pesantren sampai game.
-                                </p>
+                                <div className="potret"><img src="img/nasywa.png" alt="Foto Nasywa Rosyidi" /></div>
                             </Reveal>
-
                             <Reveal delay={150} className="tentang-teks">
+                                <h3>Nasywa Rosyidi, <span className="merah">calon software engineer</span>.</h3>
                                 <p>
-                                    Saya mahasiswi <b>Rekayasa Perangkat Lunak di Politeknik IDN</b>. Berawal dari
-                                    HTML dan CSS, saya lanjut ke JavaScript, lalu ke backend dengan <b>PHP, Laravel,
-                                    dan MySQL</b>.
+                                    Saya mahasiswi <b>Rekayasa Perangkat Lunak di Politeknik IDN</b>. Berawal dari HTML &amp; CSS,
+                                    saya lanjut ke JavaScript, lalu ke backend dengan <b>PHP, Laravel, dan MySQL</b>.
                                 </p>
                                 <p>
-                                    Cara belajar favorit saya adalah langsung bikin proyek. Setiap proyek selalu
-                                    punya tantangan baru yang mengajarkan hal yang tidak ada di materi kelas.
+                                    Banyak proyek saya lahir dari kebutuhan nyata di pesantren: monitoring hafalan TPA,
+                                    dashboard SKL santri, sampai game edukasi untuk belajar sambil bermain.
                                 </p>
-                                <p>
-                                    Di luar web, saya juga senang mencoba <b>otomasi dan AI</b>, misalnya membuat
-                                    asisten WhatsApp otomatis dengan n8n.
-                                </p>
-
-                                <div className="info">
-                                    <div><span>Kampus</span><b>Politeknik IDN</b></div>
-                                    <div><span>Jurusan</span><b>RPL</b></div>
-                                    <div><span>Angkatan</span><b>2026</b></div>
+                                <div className="statistik">
+                                    <a href="#proyek" className="stat kaca"><Hitung sampai={PROYEK.length} /><span>Proyek web, game &amp; AI</span></a>
+                                    <a href="#keahlian" className="stat kaca"><Hitung sampai={PERJALANAN.length} /><span>Materi dipelajari</span></a>
+                                    <a href="#karya" className="stat kaca"><Hitung sampai={KARYA.length} /><span>Karya desain (SMA)</span></a>
                                 </div>
                             </Reveal>
                         </div>
 
-                        <Reveal className="perjalanan">
-                            <h3>Perjalanan belajar saya</h3>
-                            <div className="langkah-list">
-                                {PERJALANAN.map((materi, i) => (
-                                    <div key={materi} className={'langkah ' + (i === PERJALANAN.length - 1 ? 'baru' : '')} style={{ '--i': i }}>
-                                        <p className="no">{String(i + 1).padStart(2, '0')}{i === PERJALANAN.length - 1 && ' — Terbaru'}</p>
-                                        <b>{materi}</b>
-                                    </div>
-                                ))}
-                            </div>
-                        </Reveal>
-                    </div>
-                </section>
-            );
-        }
-
-        function Keahlian() {
-            return (
-                <section id="keahlian" className="bagian-abu">
-                    <div className="wadah">
-                        <Reveal className="judul-bagian">
-                            <p className="label">Keahlian</p>
-                            <h2>Yang saya <span className="merah">kuasai.</span></h2>
-                        </Reveal>
-
-                        <div className="keahlian-isi">
-                            {KEAHLIAN.map((k, i) => (
-                                <Reveal key={k.judul} delay={i * 100}>
-                                    <div className="grup">
-                                        <div className="ikon">{k.ikon}</div>
-                                        <h3>{k.judul}</h3>
-                                        <p>{k.deskripsi}</p>
-                                        <div className="pil-list">
-                                            {k.item.map((t) => <span key={t} className="pil">{t}</span>)}
+                        <div className="dua-kolom">
+                            <Reveal>
+                                <h4>{Ikon.topi} Pendidikan</h4>
+                                <div className="garis-waktu">
+                                    {PENDIDIKAN.map(([nama, ket, waktu]) => (
+                                        <div key={nama} className="titik-waktu kaca">
+                                            <b>{nama}</b>
+                                            {ket && <div className="sub">{ket}</div>}
+                                            <div className="waktu">{waktu}</div>
                                         </div>
-                                    </div>
-                                </Reveal>
-                            ))}
+                                    ))}
+                                </div>
+                                <p className="catatan">Catatan: hafal 30 juz Al-Qur'an.</p>
+                            </Reveal>
+                            <Reveal delay={150}>
+                                <h4>{Ikon.koper} Pengalaman</h4>
+                                <div className="garis-waktu">
+                                    {PENGALAMAN.map((p) => (
+                                        <div key={p.peran} className="titik-waktu kaca">
+                                            <b>{p.peran}</b>
+                                            <div className="sub">{p.tempat}</div>
+                                            <div className="waktu">{p.waktu}</div>
+                                            <p className="desk">{p.deskripsi}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </Reveal>
                         </div>
                     </div>
                 </section>
             );
         }
 
-        function KartuProyek({ data, urutan }) {
+        // Satu proyek: teks + laptop 3D yang berputar mengikuti scroll
+        function SlideProyek({ data, nomor, balik }) {
+            const ref = useRef(null);
+            const laptopRef = useRef(null);
             const [gambarAda, setGambarAda] = useState(true);
             const inisial = data.judul.split(' ').slice(0, 2).map((k) => k[0]).join('');
+
+            useEffect(() => {
+                let id;
+                const atur = () => {
+                    cancelAnimationFrame(id);
+                    id = requestAnimationFrame(() => {
+                        if (!ref.current) return;
+                        const r = ref.current.getBoundingClientRect();
+                        const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
+                        const arah = balik ? 1 : -1;
+                        laptopRef.current.style.transform =
+                            `rotateY(${p * 28 * arah}deg) rotateX(${8 + p * 14}deg) translateY(${p * 30}px) scale(${1 - Math.abs(p) * 0.12})`;
+                    });
+                };
+                atur();
+                addEventListener('scroll', atur, { passive: true });
+                return () => { removeEventListener('scroll', atur); cancelAnimationFrame(id); };
+            }, [balik]);
 
             const tautan = [
                 [data.demo, data.kategori === 'game' ? 'Mainkan' : 'Lihat Demo'],
@@ -1131,83 +1306,114 @@
             ].filter(([url]) => url);
 
             return (
-                <article className="proyek" style={{ '--i': urutan }}>
-                    <div className="layar">
-                        <span className="nomor">{String(data.nomor).padStart(2, '0')}</span>
-                        {gambarAda && data.gambar
-                            ? <img src={data.gambar} alt={'Screenshot ' + data.judul} onError={() => setGambarAda(false)} />
-                            : <div className="layar-kosong"><span>{inisial}</span></div>}
-                    </div>
-                    <div className="proyek-teks">
-                        <p className="kategori">{NAMA_KATEGORI[data.kategori]}</p>
+                <div ref={ref} className={`proyek ${balik ? 'balik' : ''}`}>
+                    <Reveal className="proyek-teks">
+                        <span className="nomor">{String(nomor).padStart(2, '0')} · {NAMA_KATEGORI[data.kategori]}</span>
                         <h3>{data.judul}</h3>
                         <p>{data.deskripsi}</p>
-                        <div className="tag-list">
-                            {data.tag.map((t) => <span key={t} className="tag">{t}</span>)}
-                        </div>
+                        <div className="chip-list">{data.tag.map((t) => <span key={t} className="chip">{t}</span>)}</div>
                         <div className="tautan">
                             {tautan.length > 0
                                 ? tautan.map(([url, teks]) => <a key={teks} href={url} target="_blank" rel="noreferrer">{teks} ↗</a>)
                                 : <span className="belum">Link segera hadir</span>}
                         </div>
+                    </Reveal>
+                    <div className="panggung">
+                        <div className="laptop" ref={laptopRef}>
+                            <div className="laptop-layar">
+                                {gambarAda && data.gambar
+                                    ? <img src={data.gambar} alt={'Tampilan ' + data.judul} loading="lazy" onError={() => setGambarAda(false)} />
+                                    : <div className="layar-kosong"><span>{inisial}</span><small>Screenshot segera hadir</small></div>}
+                            </div>
+                            <div className="laptop-alas"></div>
+                        </div>
                     </div>
-                </article>
+                </div>
             );
         }
 
         function Proyek() {
             const [filter, setFilter] = useState('semua');
             const pilihan = [['semua', 'Semua'], ['web', 'Website'], ['game', 'Game'], ['ai', 'AI & Otomasi']];
-            const daftar = PROYEK.map((p, i) => ({ ...p, nomor: i + 1 }))
-                .filter((p) => filter === 'semua' || p.kategori === filter);
+            const jumlah = (k) => (k === 'semua' ? PROYEK.length : PROYEK.filter((p) => p.kategori === k).length);
+            const daftar = PROYEK.map((p, i) => ({ ...p, nomor: i + 1 })).filter((p) => filter === 'semua' || p.kategori === filter);
 
             return (
                 <section id="proyek">
                     <div className="wadah">
-                        <Reveal className="proyek-kepala">
-                            <div className="judul-bagian">
-                                <p className="label">Proyek</p>
-                                <h2>Karya yang sudah<br />saya <span className="merah">bangun.</span></h2>
-                            </div>
-                            <div className="filter">
-                                {pilihan.map(([k, teks]) => (
-                                    <button key={k} className={filter === k ? 'aktif' : ''} onClick={() => setFilter(k)}>{teks}</button>
-                                ))}
-                            </div>
+                        <Reveal className="judul-besar">
+                            <span className="kecil">Yang sudah saya bangun</span>
+                            <h2>Proyek</h2>
+                            <p>Proyek kuliah dan pribadi, dari aplikasi Laravel sampai game 3D multiplayer.</p>
                         </Reveal>
-
-                        <Reveal>
-                            <div className="proyek-isi">
-                                {daftar.map((p, i) => <KartuProyek key={filter + p.nomor} data={p} urutan={i} />)}
-                            </div>
-                        </Reveal>
+                        <div className="filter">
+                            {pilihan.map(([k, teks]) => (
+                                <button key={k} className={filter === k ? 'aktif' : ''} onClick={() => setFilter(k)}>{teks} <sup>{jumlah(k)}</sup></button>
+                            ))}
+                        </div>
+                        {daftar.map((p, i) => <SlideProyek key={filter + p.nomor} data={p} nomor={p.nomor} balik={i % 2 === 1} />)}
                     </div>
                 </section>
             );
         }
 
-        function Kontak() {
-            const sosmed = [
-                ['LinkedIn', KONTAK.linkedin, <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>],
-                ['Instagram', KONTAK.instagram, <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" /></svg>],
-                ['GitHub', KONTAK.github, <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>],
-            ].filter(([, url]) => url);
-
+        function IkonTech({ nama, file, putih }) {
+            const [gagal, setGagal] = useState(!file);
             return (
-                <section id="kontak">
+                <div className="tech-ikon">
+                    {gagal
+                        ? <span className="inisial">{nama.slice(0, 2)}</span>
+                        : <img src={DEVICON + file} alt={nama} className={putih ? 'putih' : ''} loading="lazy" onError={() => setGagal(true)} />}
+                </div>
+            );
+        }
+
+        // Posisi bintang dalam rasi (persen), naik-turun bergantian
+        const POLA_Y = [30, 70, 36, 76, 28, 64];
+        const posisiRasi = (n) => Array.from({ length: n }, (_, i) => [10 + (n === 1 ? 40 : (i / (n - 1)) * 80), POLA_Y[i % POLA_Y.length]]);
+
+        function Keahlian() {
+            return (
+                <section id="keahlian">
                     <div className="wadah">
+                        <Reveal className="judul-besar">
+                            <span className="kecil">Teknologi yang saya pakai</span>
+                            <h2>Keahlian</h2>
+                            <p>Setiap rasi bintang berisi tools yang saya pakai untuk membangun proyek.</p>
+                        </Reveal>
+
+                        <div className="konstelasi-grid">
+                            {TECH_STACK.map((g, gi) => {
+                                const pos = posisiRasi(g.item.length);
+                                return (
+                                    <Reveal key={g.grup} delay={gi * 100}>
+                                        <div className="rasi kaca">
+                                            <h4>{g.grup}</h4>
+                                            <div className="langit-rasi">
+                                                <svg className="garis-rasi">
+                                                    {pos.slice(1).map(([x, y], i) => (
+                                                        <line key={i} x1={pos[i][0] + '%'} y1={pos[i][1] + '%'} x2={x + '%'} y2={y + '%'} />
+                                                    ))}
+                                                </svg>
+                                                {g.item.map(([nama, file, putih], i) => (
+                                                    <div key={nama} className="bintang-tech" style={{ left: pos[i][0] + '%', top: pos[i][1] + '%', animationDelay: (-i * 0.7) + 's' }}>
+                                                        <IkonTech nama={nama} file={file} putih={putih} />
+                                                        <span>{nama}</span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </Reveal>
+                                );
+                            })}
+                        </div>
+
                         <Reveal>
-                            <div className="kontak-kotak">
-                                <p className="label">Kontak</p>
-                                <h2>Punya ide? Ayo kerja sama.</h2>
-                                <p>
-                                    Terbuka untuk magang, kolaborasi proyek, atau sekadar diskusi.
-                                    Kirim pesan dan saya akan membalas secepatnya.
-                                </p>
-                                <a href={'mailto:' + KONTAK.email} className="email-besar">{KONTAK.email} <span>↗</span></a>
-                                <div className="sosmed">
-                                    {sosmed.map(([nama, url, ikon]) => (
-                                        <a key={nama} href={url} target="_blank" rel="noreferrer">{ikon}{nama}</a>
+                            <div className="rute kaca">
+                                <h4>Rute belajar saya</h4>
+                                <div className="rute-list">
+                                    {PERJALANAN.map((m, i) => (
+                                        <span key={m} className={'langkah ' + (i === PERJALANAN.length - 1 ? 'baru' : '')}><i>{i + 1}</i>{m}</span>
                                     ))}
                                 </div>
                             </div>
@@ -1217,24 +1423,178 @@
             );
         }
 
+        function Karya() {
+            const [filter, setFilter] = useState('semua');
+            const [batas, setBatas] = useState(12);
+            const [buka, setBuka] = useState(null);
+
+            const daftar = KARYA.filter((k) => filter === 'semua' || k.kelompok === filter);
+            const tampil = daftar.slice(0, batas);
+            const pilih = (k) => { setFilter(k); setBatas(12); };
+            const geser = (arah) => setBuka((i) => (i + arah + daftar.length) % daftar.length);
+
+            useEffect(() => {
+                if (buka === null) return;
+                const tombol = (e) => {
+                    if (e.key === 'Escape') setBuka(null);
+                    if (e.key === 'ArrowRight') geser(1);
+                    if (e.key === 'ArrowLeft') geser(-1);
+                };
+                document.body.style.overflow = 'hidden';
+                addEventListener('keydown', tombol);
+                return () => { document.body.style.overflow = ''; removeEventListener('keydown', tombol); };
+            }, [buka, daftar.length]);
+
+            const aktif = buka !== null ? daftar[buka] : null;
+
+            return (
+                <section id="karya">
+                    <div className="wadah">
+                        <Reveal className="judul-besar">
+                            <span className="kecil">Bekal dari masa SMA</span>
+                            <h2>Karya Desain</h2>
+                            <p>Sebelum fokus ngoding, saya belajar desain. Ini sebagian karyanya, dikelompokkan per tools.</p>
+                        </Reveal>
+
+                        <div className="filter">
+                            <button className={filter === 'semua' ? 'aktif' : ''} onClick={() => pilih('semua')}>Semua <sup>{KARYA.length}</sup></button>
+                            {KELOMPOK_KARYA.map((k) => (
+                                <button key={k.id} className={filter === k.id ? 'aktif' : ''} onClick={() => pilih(k.id)}>{k.nama} <sup>{k.jumlah}</sup></button>
+                            ))}
+                        </div>
+
+                        <div className="galeri">
+                            {tampil.map((k, i) => (
+                                <button key={filter + k.src} className="karya" style={{ '--i': i % 12 }} onClick={() => setBuka(i)}>
+                                    <img src={k.src} alt={'Karya ' + k.nama} loading="lazy" />
+                                    {k.video && <span className="putar">▶</span>}
+                                    <span className="karya-label">{k.nama}</span>
+                                </button>
+                            ))}
+                        </div>
+
+                        {batas < daftar.length && (
+                            <div className="lebih">
+                                <button className="tombol tombol-garis" onClick={() => setBatas(batas + 12)}>Tampilkan lebih banyak ({daftar.length - batas} lagi)</button>
+                            </div>
+                        )}
+
+                        {aktif && (
+                            <div className="lightbox" onClick={() => setBuka(null)}>
+                                <button className="lb-tutup" aria-label="Tutup">✕</button>
+                                <button className="lb-panah" aria-label="Sebelumnya" onClick={(e) => { e.stopPropagation(); geser(-1); }}>‹</button>
+                                <div className="lb-isi" onClick={(e) => e.stopPropagation()}>
+                                    {aktif.video
+                                        ? <iframe src={`https://drive.google.com/file/d/${aktif.video}/preview`} allow="autoplay" title={'Video ' + aktif.nama}></iframe>
+                                        : <img src={aktif.src} alt={'Karya ' + aktif.nama} />}
+                                    <p>{aktif.nama} · {buka + 1} / {daftar.length}</p>
+                                </div>
+                                <button className="lb-panah" aria-label="Berikutnya" onClick={(e) => { e.stopPropagation(); geser(1); }}>›</button>
+                            </div>
+                        )}
+                    </div>
+                </section>
+            );
+        }
+
+        function Kontak() {
+            const [nama, setNama] = useState('');
+            const [email, setEmail] = useState('');
+            const [pesan, setPesan] = useState('');
+
+            // Membuka aplikasi email dengan pesan yang sudah terisi
+            const kirim = (e) => {
+                e.preventDefault();
+                const subjek = encodeURIComponent('Pesan dari ' + nama + ' (via portofolio)');
+                const isi = encodeURIComponent(pesan + '\n\n— ' + nama + (email ? ' (' + email + ')' : ''));
+                window.location.href = `mailto:${KONTAK.email}?subject=${subjek}&body=${isi}`;
+            };
+
+            const temukan = [
+                ['GitHub', 'github.com/nswaawa', KONTAK.github, Ikon.github],
+                ['LinkedIn', 'Nasywa Rosyidi', KONTAK.linkedin, Ikon.linkedin],
+                ['Instagram', '@real_nswa07', KONTAK.instagram, Ikon.instagram],
+                ['TikTok', '@realnaswa', KONTAK.tiktok, Ikon.tiktok],
+                ['Email', KONTAK.email, 'mailto:' + KONTAK.email, Ikon.email],
+            ];
+
+            return (
+                <section id="kontak">
+                    <div className="planet-latar a"></div>
+                    <div className="planet-latar b"></div>
+                    <div className="planet-latar c"></div>
+                    <div className="wadah">
+                        <Reveal className="judul-besar">
+                            <span className="kecil">Ayo terhubung</span>
+                            <h2>Kontak</h2>
+                            <p>Terbuka untuk magang, kolaborasi proyek, atau sekadar diskusi soal ngoding.</p>
+                        </Reveal>
+
+                        <div className="kontak-isi">
+                            <Reveal>
+                                <form className="kotak kaca" onSubmit={kirim}>
+                                    <h3>Kirim Pesan</h3>
+                                    <p>Ada yang mau didiskusikan? Tulis saja di sini.</p>
+                                    <div className="isian">{Ikon.user}<input required placeholder="Nama kamu" value={nama} onChange={(e) => setNama(e.target.value)} /></div>
+                                    <div className="isian">{Ikon.email}<input type="email" placeholder="Email kamu" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+                                    <div className="isian">{Ikon.pesan}<textarea required placeholder="Pesan kamu" value={pesan} onChange={(e) => setPesan(e.target.value)}></textarea></div>
+                                    <button type="submit" className="tombol tombol-merah kirim">Kirim Pesan <span className="panah">→</span></button>
+                                </form>
+                            </Reveal>
+                            <Reveal delay={150}>
+                                <div className="kotak kaca">
+                                    <h3>Temukan Saya</h3>
+                                    <p>Atau langsung sapa saya di sini.</p>
+                                    <div className="temukan">
+                                        {temukan.map(([judul, teks, url, ikon]) => (
+                                            <a key={judul} href={url} target={url.startsWith('mailto') ? undefined : '_blank'} rel="noreferrer">
+                                                <div className="ikon-bulat">{ikon}</div>
+                                                <div><b>{judul}</b><span>{teks}</span></div>
+                                            </a>
+                                        ))}
+                                    </div>
+                                </div>
+                            </Reveal>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
         function App() {
+            const [opening, setOpening] = useState(true);
+            const [gameAktif, setGameAktif] = useState(() => matchMedia('(min-width: 981px)').matches); // di HP game dimatikan
+            const [skor, setSkor] = useState({ skor: 0, hancur: 0, level: 1, nyawa: 100 });
+
+            const selesai = () => {
+                setOpening(false);
+                document.body.classList.remove('terkunci');
+            };
+
             return (
                 <>
-                    <Header />
-                    <main>
-                        <Beranda />
-                        <Pita />
-                        <Tentang />
-                        <Keahlian />
-                        <Proyek />
-                        <Kontak />
-                    </main>
-                    <footer>
-                        <div className="footer-isi">
-                            <p>© 2026 Nasywa Rosyidi. Semua hak dilindungi.</p>
-                            <a href="#beranda" className="ke-atas">Kembali ke atas ↑</a>
-                        </div>
-                    </footer>
+                    {opening && <Opening onSelesai={selesai} />}
+                    <Semesta gameAktif={gameAktif && !opening} onSkor={setSkor} />
+                    {!opening && (
+                        <>
+                            <Navigasi />
+                            <main>
+                                <Beranda />
+                                <Tentang />
+                                <Proyek />
+                                <Keahlian />
+                                <Karya />
+                                <Kontak />
+                            </main>
+                            <footer>
+                                <div className="wadah footer-isi">
+                                    <p>© 2026 Nasywa Rosyidi</p>
+                                    <a href="#beranda">Kembali ke atas ↑</a>
+                                </div>
+                            </footer>
+                            <Hud data={skor} aktif={gameAktif} setAktif={setGameAktif} />
+                        </>
+                    )}
                 </>
             );
         }
