@@ -18,17 +18,20 @@
 
     <style>
         :root {
-            --hitam: #040203;
-            --malam: #0c0507;
-            --kaca: rgba(24, 10, 13, .55);
+            --hitam: #110e31;
+            --malam: #191547;
+            --kaca: rgba(28, 24, 74, .5);
             --garis: rgba(255, 255, 255, .09);
             --garis-2: rgba(255, 255, 255, .18);
             --putih: #f7f5f5;
-            --pudar: #aaa3a4;
-            --redup: #6d6567;
-            --merah: #e11d2e;
-            --merah-terang: #ff4d5e;
-            --merah-tua: #7d0c17;
+            --pudar: #b4b0d0;
+            --redup: #7a769e;
+            --merah: #6a3df0;
+            --merah-terang: #a77bff;
+            --merah-tua: #3a1fa8;
+            --kuning: #f7c948;
+            --kuning-tua: #e0a92a;
+            --teal: #3fd8cf;
             --judul: 'Outfit', sans-serif;
         }
 
@@ -36,7 +39,8 @@
         html { scroll-behavior: smooth; }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: var(--hitam);
+            background: linear-gradient(#16123f, #100d2e 40%, #131036);
+            background-color: var(--hitam);
             color: var(--putih);
             line-height: 1.65;
             overflow-x: hidden;
@@ -100,9 +104,9 @@
         .nebula {
             position: fixed; inset: 0; z-index: 0; pointer-events: none;
             background:
-                radial-gradient(ellipse 60% 45% at 85% 15%, rgba(140, 12, 26, .28), transparent 70%),
-                radial-gradient(ellipse 55% 50% at 10% 70%, rgba(110, 8, 20, .22), transparent 70%),
-                radial-gradient(ellipse 40% 30% at 50% 110%, rgba(225, 29, 46, .12), transparent 70%);
+                radial-gradient(ellipse 60% 45% at 85% 12%, rgba(98, 60, 220, .32), transparent 70%),
+                radial-gradient(ellipse 55% 50% at 8% 65%, rgba(40, 70, 190, .28), transparent 70%),
+                radial-gradient(ellipse 50% 35% at 50% 105%, rgba(63, 216, 207, .10), transparent 70%);
         }
         main, footer, nav { position: relative; z-index: 2; }
 
@@ -125,7 +129,7 @@
         .hud-tips { margin-top: 6px; font-size: .66rem; color: var(--redup); }
 
         .game-over { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: rgba(0, 0, 0, .55); animation: fade .3s; }
-        .game-over-kotak { text-align: center; padding: 30px 40px; border-radius: 16px; border: 2px solid var(--merah); background: rgba(12, 4, 6, .92); box-shadow: 0 0 60px rgba(225, 29, 46, .45); }
+        .game-over-kotak { text-align: center; padding: 30px 40px; border-radius: 16px; border: 2px solid var(--merah); background: rgba(12, 10, 34, .92); box-shadow: 0 0 60px rgba(90,34,220, .45); }
         .game-over-kotak h3 { font-family: var(--judul); font-size: 2.6rem; color: var(--merah-terang); letter-spacing: .06em; text-shadow: 0 0 24px var(--merah); }
         .game-over-kotak p { color: var(--pudar); margin: 4px 0; }
         .game-over-kotak p b { color: #fff; }
@@ -137,7 +141,7 @@
             transition: background .3s, border-color .3s;
             border-bottom: 1px solid transparent;
         }
-        nav.gulir { background: rgba(4, 2, 3, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--garis); }
+        nav.gulir { background: rgba(12, 10, 34, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--garis); }
         .nav-isi { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
         .logo img { height: 34px; filter: invert(1); }
         .nav-link { display: flex; gap: 6px; }
@@ -149,7 +153,7 @@
         }
         .nav-link a svg { width: 15px; height: 15px; }
         .nav-link a:hover { color: #fff; }
-        .nav-link a.aktif { color: #fff; background: rgba(225, 29, 46, .16); }
+        .nav-link a.aktif { color: #fff; background: rgba(90,34,220, .16); }
         .nav-kanan { display: flex; align-items: center; gap: 14px; }
         .nav-sos { display: flex; gap: 10px; }
         .nav-sos a { color: var(--pudar); transition: color .2s, transform .2s; }
@@ -167,10 +171,10 @@
             font-weight: 600; font-size: .92rem;
             transition: transform .25s, box-shadow .25s, background .25s, border-color .25s;
         }
-        .tombol-merah { background: linear-gradient(135deg, var(--merah-terang), var(--merah)); color: #fff; box-shadow: 0 8px 30px rgba(225, 29, 46, .35); }
-        .tombol-merah:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(225, 29, 46, .5); }
+        .tombol-merah { background: linear-gradient(135deg, #ffd866, var(--kuning-tua)); color: #1a1440; box-shadow: 0 8px 30px rgba(247, 201, 72, .3); }
+        .tombol-merah:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(247, 201, 72, .5); }
         .tombol-garis { border: 1px solid var(--garis-2); }
-        .tombol-garis:hover { border-color: var(--merah); background: rgba(225, 29, 46, .1); }
+        .tombol-garis:hover { border-color: var(--merah); background: rgba(90,34,220, .1); }
         .tombol .panah { transition: transform .25s; }
         .tombol:hover .panah { transform: translateX(4px); }
 
@@ -179,10 +183,10 @@
         .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; position: relative; z-index: 2; }
         .lencana {
             display: inline-block;
-            background: linear-gradient(90deg, var(--merah), var(--merah-tua));
+            background: linear-gradient(90deg, #6a3df0, #4a3bd8);
             padding: 6px 16px; border-radius: 6px;
             font-family: var(--judul); font-size: 1.55rem; font-weight: 600;
-            box-shadow: 0 0 30px rgba(225, 29, 46, .35);
+            box-shadow: 0 0 30px rgba(90,34,220, .35);
             animation: masuk .8s .1s both;
         }
         .hero h1 {
@@ -199,14 +203,14 @@
 
         /* Nasywa melayang seperti astronot */
         .sosok { position: relative; height: min(560px, 70vh); display: grid; place-items: center; animation: masuk 1s .4s both; }
-        .sosok-aura { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(225, 29, 46, .35), rgba(225, 29, 46, .08) 45%, transparent 70%); filter: blur(10px); animation: denyut 5s ease-in-out infinite; }
+        .sosok-aura { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(90,34,220, .35), rgba(90,34,220, .08) 45%, transparent 70%); filter: blur(10px); animation: denyut 5s ease-in-out infinite; }
         @keyframes denyut { 50% { transform: scale(1.08); opacity: .8; } }
-        .sosok-orbit { position: absolute; width: 96%; height: 34%; border-radius: 50%; border: 1px solid rgba(255, 77, 94, .35); transform: rotate(-16deg); box-shadow: 0 0 30px rgba(225, 29, 46, .2); }
+        .sosok-orbit { position: absolute; width: 96%; height: 34%; border-radius: 50%; border: 1px solid rgba(132,81,251, .35); transform: rotate(-16deg); box-shadow: 0 0 30px rgba(90,34,220, .2); }
         .sosok-orbit::after { content: ''; position: absolute; top: -6px; left: 30%; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px #fff, 0 0 30px var(--merah-terang); animation: lintas 9s linear infinite; offset-path: ellipse(50% 50% at 50% 50%); }
         @keyframes lintas { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-        .sosok img { position: relative; height: min(480px, 58vh); width: auto; max-width: none; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .7)) drop-shadow(0 0 30px rgba(225, 29, 46, .25)); animation: layang 7s ease-in-out infinite; }
+        .sosok img { position: relative; height: min(480px, 58vh); width: auto; max-width: none; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .7)) drop-shadow(0 0 30px rgba(90,34,220, .25)); animation: layang 7s ease-in-out infinite; }
         @keyframes layang { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-26px) rotate(3deg); } }
-        .batu-melayang { position: absolute; background: linear-gradient(135deg, #3a2a2d, #120a0c); clip-path: polygon(20% 0, 80% 8%, 100% 50%, 78% 100%, 18% 92%, 0 40%); animation: layang 8s ease-in-out infinite; }
+        .batu-melayang { position: absolute; background: linear-gradient(135deg, #2f2a3a, #0c0a22); clip-path: polygon(20% 0, 80% 8%, 100% 50%, 78% 100%, 18% 92%, 0 40%); animation: layang 8s ease-in-out infinite; }
         .batu-melayang.a { width: 34px; height: 30px; top: 10%; left: 6%; animation-delay: -2s; }
         .batu-melayang.b { width: 22px; height: 20px; bottom: 22%; right: 4%; animation-delay: -5s; }
         .batu-melayang.c { width: 14px; height: 13px; top: 30%; right: 12%; animation-delay: -1s; }
@@ -237,22 +241,22 @@
             font-family: var(--judul); font-weight: 700;
             font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.05;
             letter-spacing: .02em;
-            text-shadow: 0 0 40px rgba(225, 29, 46, .35);
+            text-shadow: 0 0 40px rgba(90,34,220, .35);
         }
         .judul-besar p { color: var(--pudar); max-width: 560px; margin: 14px auto 0; }
         .judul-besar .kecil { display: inline-block; color: var(--merah-terang); font-size: .8rem; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; margin-bottom: 10px; }
 
         /* ---------- Tentang ---------- */
         .tentang-atas { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: center; margin-bottom: 70px; }
-        .potret { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4/5; max-width: 380px; margin: 0 auto; background: radial-gradient(circle at 50% 30%, #3a0a10, #0b0304 70%); border: 1px solid var(--garis); }
+        .potret { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4/5; max-width: 380px; margin: 0 auto; background: radial-gradient(circle at 50% 30%, #1b164c, #0c0a22 70%); border: 1px solid var(--garis); }
         .potret img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 92%; }
-        .potret::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(4, 2, 3, .7), transparent 40%); }
+        .potret::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 10, 34, .7), transparent 40%); }
         .tentang-teks h3 { font-family: var(--judul); font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.15; margin-bottom: 18px; }
         .tentang-teks p { color: var(--pudar); margin-bottom: 14px; }
         .tentang-teks b { color: var(--putih); font-weight: 600; }
         .statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
         .stat { padding: 18px; border-radius: 16px; transition: border-color .3s, transform .3s; }
-        .stat:hover { border-color: rgba(225, 29, 46, .5); transform: translateY(-4px); }
+        .stat:hover { border-color: rgba(90,34,220, .5); transform: translateY(-4px); }
         .stat b { font-family: var(--judul); font-size: 2.2rem; display: block; line-height: 1; color: var(--merah-terang); }
         .stat span { font-size: .82rem; color: var(--pudar); }
         .dua-kolom { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
@@ -261,7 +265,7 @@
         .garis-waktu { position: relative; padding-left: 26px; }
         .garis-waktu::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--merah), transparent); }
         .titik-waktu { position: relative; margin-bottom: 16px; padding: 16px 18px; border-radius: 14px; transition: border-color .3s; }
-        .titik-waktu:hover { border-color: rgba(225, 29, 46, .45); }
+        .titik-waktu:hover { border-color: rgba(90,34,220, .45); }
         .titik-waktu::before { content: ''; position: absolute; left: -26px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--hitam); border: 2px solid var(--merah-terang); box-shadow: 0 0 12px var(--merah); }
         .titik-waktu b { display: block; font-weight: 600; }
         .titik-waktu .sub { color: var(--pudar); font-size: .88rem; }
@@ -271,8 +275,8 @@
 
         /* ---------- Proyek: satu proyek satu layar ---------- */
         #proyek { padding-bottom: 0; }
-        .judul-lengket { position: sticky; top: 72px; z-index: 3; text-align: center; padding: 10px 0 26px; pointer-events: none; background: linear-gradient(rgba(4, 2, 3, .92) 60%, transparent); }
-        .judul-lengket h2 { font-family: var(--judul); font-weight: 700; font-size: clamp(2.2rem, 5vw, 3.6rem); text-shadow: 0 0 40px rgba(225, 29, 46, .45); }
+        .judul-lengket { position: sticky; top: 72px; z-index: 3; text-align: center; padding: 10px 0 26px; pointer-events: none; background: linear-gradient(rgba(12, 10, 34, .92) 60%, transparent); }
+        .judul-lengket h2 { font-family: var(--judul); font-weight: 700; font-size: clamp(2.2rem, 5vw, 3.6rem); text-shadow: 0 0 40px rgba(90,34,220, .45); }
         .judul-lengket small { display: block; color: var(--pudar); font-size: .82rem; letter-spacing: .2em; }
 
         .layar-proyek { min-height: 100vh; display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; padding: 160px 0 60px; }
@@ -287,43 +291,43 @@
         .ikon-proyek .tech-ikon img { width: 24px; height: 24px; }
         .tautan { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
         .tautan a { padding: 11px 20px; border-radius: 10px; font-size: .88rem; font-weight: 600; transition: transform .2s; }
-        .tautan a:first-child { background: linear-gradient(135deg, var(--merah-terang), var(--merah)); box-shadow: 0 6px 24px rgba(225, 29, 46, .35); }
+        .tautan a:first-child { background: linear-gradient(135deg, #ffd866, var(--kuning-tua)); color: #1a1440; box-shadow: 0 6px 24px rgba(247, 201, 72, .3); }
         .tautan a:not(:first-child) { border: 1px solid var(--garis-2); }
         .tautan a:hover { transform: translateY(-2px); }
         .belum { color: var(--redup); font-size: .85rem; font-style: italic; }
 
         /* Perangkat 3D */
         .panggung { perspective: 1500px; display: grid; place-items: center; position: relative; }
-        .panggung::before { content: ''; position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(225, 29, 46, .22), transparent 65%); filter: blur(20px); }
+        .panggung::before { content: ''; position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(90,34,220, .22), transparent 65%); filter: blur(20px); }
         .perangkat { position: relative; width: min(640px, 100%); transform-style: preserve-3d; transition: transform .15s ease-out; }
-        .layar { position: relative; overflow: hidden; background: #0d0607; }
+        .layar { position: relative; overflow: hidden; background: #0c0a22; }
         .layar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
-        .laptop .layar { aspect-ratio: 16/10; border-radius: 14px 14px 4px 4px; border: 11px solid #1d1a1b; border-bottom-width: 16px; box-shadow: 0 40px 90px rgba(0, 0, 0, .7), 0 0 70px rgba(225, 29, 46, .2); }
+        .laptop .layar { aspect-ratio: 16/10; border-radius: 14px 14px 4px 4px; border: 11px solid #1d1a1b; border-bottom-width: 16px; box-shadow: 0 40px 90px rgba(0, 0, 0, .7), 0 0 70px rgba(90,34,220, .2); }
         .laptop-alas { height: 16px; margin: 0 -8%; background: linear-gradient(#34302f, #121011); border-radius: 0 0 18px 18px; position: relative; }
         .laptop-alas::before { content: ''; position: absolute; top: 0; left: 50%; width: 16%; height: 6px; margin-left: -8%; background: #0a0909; border-radius: 0 0 8px 8px; }
 
-        .monitor .layar { aspect-ratio: 16/9.4; border-radius: 16px; border: 14px solid #e9e6e6; border-bottom-width: 46px; box-shadow: 0 40px 90px rgba(0, 0, 0, .7), 0 0 70px rgba(225, 29, 46, .2); }
+        .monitor .layar { aspect-ratio: 16/9.4; border-radius: 16px; border: 14px solid #e9e6e6; border-bottom-width: 46px; box-shadow: 0 40px 90px rgba(0, 0, 0, .7), 0 0 70px rgba(90,34,220, .2); }
         .monitor-leher { width: 16%; height: 70px; margin: 0 auto; background: linear-gradient(90deg, #bdb8b8, #f2f0f0, #bdb8b8); clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
         .monitor-kaki { width: 34%; height: 12px; margin: 0 auto; border-radius: 6px 6px 12px 12px; background: linear-gradient(#f2f0f0, #9d9898); }
 
         .hp-dua { width: min(460px, 100%); height: 520px; }
-        .hp { position: absolute; width: 230px; aspect-ratio: 9/19; border-radius: 34px; border: 9px solid #1d1a1b; background: #0d0607; overflow: hidden; box-shadow: 0 40px 80px rgba(0, 0, 0, .7), 0 0 50px rgba(225, 29, 46, .2); }
+        .hp { position: absolute; width: 230px; aspect-ratio: 9/19; border-radius: 34px; border: 9px solid #1d1a1b; background: #0c0a22; overflow: hidden; box-shadow: 0 40px 80px rgba(0, 0, 0, .7), 0 0 50px rgba(90,34,220, .2); }
         .hp.depan { left: 6%; top: 0; z-index: 2; }
         .hp.belakang { right: 4%; top: 60px; transform: rotate(8deg); opacity: .9; }
         .hp::before { content: ''; position: absolute; top: 8px; left: 50%; width: 70px; height: 18px; margin-left: -35px; border-radius: 10px; background: #000; z-index: 3; }
 
         /* Layar tiruan untuk proyek yang belum punya screenshot */
-        .tiruan { position: absolute; inset: 0; font-size: 10px; color: #f3eaea; display: flex; flex-direction: column; }
-        .tiruan-bar { height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 10px; background: #1a0d10; flex-shrink: 0; }
-        .tiruan-bar i { width: 7px; height: 7px; border-radius: 50%; background: #5a2a30; }
+        .tiruan { position: absolute; inset: 0; font-size: 10px; color: #edeaf3; display: flex; flex-direction: column; }
+        .tiruan-bar { height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 10px; background: #0f0d2c; flex-shrink: 0; }
+        .tiruan-bar i { width: 7px; height: 7px; border-radius: 50%; background: #392b59; }
         .tiruan-bar i:first-child { background: var(--merah); }
         .tiruan-isi { flex: 1; display: flex; min-height: 0; }
-        .tiruan-samping { width: 22%; background: #140a0c; padding: 12px 8px; display: flex; flex-direction: column; gap: 7px; }
+        .tiruan-samping { width: 22%; background: #0c0a22; padding: 12px 8px; display: flex; flex-direction: column; gap: 7px; }
         .tiruan-samping b { font-size: 11px; margin-bottom: 6px; color: var(--merah-terang); }
         .tiruan-samping span { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .1); }
-        .tiruan-samping span:nth-of-type(2) { background: rgba(225, 29, 46, .5); }
-        .tiruan-utama { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: radial-gradient(circle at 80% 0, #2a0b10, #0d0607 60%); }
+        .tiruan-samping span:nth-of-type(2) { background: rgba(90,34,220, .5); }
+        .tiruan-utama { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: radial-gradient(circle at 80% 0, #15113c, #0c0a22 60%); }
         .tiruan-utama h5 { font-family: var(--judul); font-size: 17px; }
         .tiruan-kartu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .tiruan-kartu div { height: 46px; border-radius: 8px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .08); padding: 7px; }
@@ -331,27 +335,27 @@
         .tiruan-kartu div::after { content: ''; display: block; width: 30%; height: 12px; margin-top: 8px; border-radius: 3px; background: var(--merah); }
         .tiruan-grafik { flex: 1; display: flex; align-items: flex-end; gap: 6px; padding: 10px; border-radius: 8px; background: rgba(255, 255, 255, .04); }
         .tiruan-grafik span { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(var(--merah-terang), var(--merah-tua)); }
-        .tiruan-game { position: absolute; inset: 0; background: linear-gradient(#12050a, #3a0c14 55%, #090304 56%); overflow: hidden; display: grid; place-items: center; }
-        .tiruan-game::before { content: ''; position: absolute; left: -50%; right: -50%; bottom: -10%; height: 50%; background-image: linear-gradient(rgba(255, 77, 94, .5) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 77, 94, .5) 1px, transparent 1px); background-size: 40px 40px; transform: perspective(300px) rotateX(60deg); animation: lantai 2s linear infinite; }
+        .tiruan-game { position: absolute; inset: 0; background: linear-gradient(#0c0a22, #1b174f 55%, #0c0a22 56%); overflow: hidden; display: grid; place-items: center; }
+        .tiruan-game::before { content: ''; position: absolute; left: -50%; right: -50%; bottom: -10%; height: 50%; background-image: linear-gradient(rgba(132,81,251, .5) 1px, transparent 1px), linear-gradient(90deg, rgba(132,81,251, .5) 1px, transparent 1px); background-size: 40px 40px; transform: perspective(300px) rotateX(60deg); animation: lantai 2s linear infinite; }
         @keyframes lantai { to { background-position: 0 40px; } }
         .tiruan-game b { position: relative; font-family: var(--judul); font-size: clamp(20px, 3vw, 34px); text-shadow: 0 0 20px var(--merah); z-index: 2; margin-bottom: 30%; }
         .portal { position: absolute; bottom: 30%; width: 34px; height: 44px; border-radius: 50% 50% 6px 6px; border: 3px solid var(--merah-terang); box-shadow: 0 0 20px var(--merah); background: radial-gradient(rgba(255, 255, 255, .5), transparent 70%); }
-        .chat { position: absolute; inset: 0; background: #0f0809; display: flex; flex-direction: column; font-size: 10.5px; }
-        .chat-atas { padding: 32px 12px 10px; background: #1a0d10; display: flex; align-items: center; gap: 8px; }
+        .chat { position: absolute; inset: 0; background: #0c0a22; display: flex; flex-direction: column; font-size: 10.5px; }
+        .chat-atas { padding: 32px 12px 10px; background: #0f0d2c; display: flex; align-items: center; gap: 8px; }
         .chat-atas i { width: 26px; height: 26px; border-radius: 50%; background: var(--merah); display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 10px; }
         .chat-atas small { display: block; color: #9a8f90; font-size: 9px; }
         .chat-isi { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
         .gelembung { max-width: 80%; padding: 7px 10px; border-radius: 10px; line-height: 1.4; }
-        .gelembung.kiri { background: #24161a; border-top-left-radius: 2px; }
+        .gelembung.kiri { background: #171341; border-top-left-radius: 2px; }
         .gelembung.kanan { align-self: flex-end; background: var(--merah); border-top-right-radius: 2px; }
-        .alur { position: absolute; inset: 0; background: #0f0809; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 30px 14px; }
-        .alur div { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid rgba(255, 77, 94, .5); background: rgba(225, 29, 46, .1); text-align: center; font-size: 11px; font-weight: 600; position: relative; }
+        .alur { position: absolute; inset: 0; background: #0c0a22; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 30px 14px; }
+        .alur div { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid rgba(132,81,251, .5); background: rgba(90,34,220, .1); text-align: center; font-size: 11px; font-weight: 600; position: relative; }
         .alur div:not(:last-child)::after { content: '↓'; position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%); color: var(--merah-terang); }
 
         .filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 60px; }
         .filter button { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--garis); font-size: .86rem; color: var(--pudar); transition: all .25s; }
         .filter button:hover { color: #fff; border-color: var(--garis-2); }
-        .filter button.aktif { background: var(--merah); border-color: var(--merah); color: #fff; box-shadow: 0 0 20px rgba(225, 29, 46, .4); }
+        .filter button.aktif { background: var(--merah); border-color: var(--merah); color: #fff; box-shadow: 0 0 20px rgba(90,34,220, .4); }
         .filter sup { font-size: .65rem; opacity: .7; }
 
         /* ---------- Keahlian: konstelasi ---------- */
@@ -361,19 +365,19 @@
         .rasi h4::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--merah-terang); box-shadow: 0 0 10px var(--merah-terang); }
         .langit-rasi { position: relative; height: 230px; }
         .langit-rasi svg.garis-rasi { position: absolute; inset: 0; width: 100%; height: 100%; }
-        .garis-rasi line { stroke: rgba(255, 77, 94, .35); stroke-width: 1; stroke-dasharray: 4 4; animation: alir 3s linear infinite; }
+        .garis-rasi line { stroke: rgba(132,81,251, .35); stroke-width: 1; stroke-dasharray: 4 4; animation: alir 3s linear infinite; }
         @keyframes alir { to { stroke-dashoffset: -16; } }
         .bintang-tech { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 6px; animation: kelip 4s ease-in-out infinite; }
         @keyframes kelip { 50% { transform: translate(-50%, calc(-50% - 6px)); } }
         .tech-ikon {
             width: 54px; height: 54px; border-radius: 50%;
             display: grid; place-items: center;
-            background: radial-gradient(circle, rgba(255, 255, 255, .1), rgba(20, 8, 10, .9));
+            background: radial-gradient(circle, rgba(255, 255, 255, .1), rgba(12, 10, 34, .9));
             border: 1px solid var(--garis-2);
-            box-shadow: 0 0 22px rgba(225, 29, 46, .25);
+            box-shadow: 0 0 22px rgba(90,34,220, .25);
             transition: transform .3s, box-shadow .3s;
         }
-        .bintang-tech:hover .tech-ikon { transform: scale(1.15); box-shadow: 0 0 30px rgba(225, 29, 46, .6); }
+        .bintang-tech:hover .tech-ikon { transform: scale(1.15); box-shadow: 0 0 30px rgba(90,34,220, .6); }
         .tech-ikon img { width: 28px; height: 28px; }
         .tech-ikon img.putih { filter: invert(1); }
         .tech-ikon .inisial { font-weight: 700; font-size: .85rem; }
@@ -415,23 +419,23 @@
         /* ---------- Kontak ---------- */
         #kontak { overflow: hidden; }
         .planet-latar { position: absolute; border-radius: 50%; pointer-events: none; animation: layang 9s ease-in-out infinite; }
-        .planet-latar.a { width: 340px; height: 340px; right: -110px; top: 90px; background: radial-gradient(circle at 30% 30%, #5a1019, #1a0508 60%, #070203); box-shadow: 0 0 80px rgba(225, 29, 46, .25); }
+        .planet-latar.a { width: 340px; height: 340px; right: -110px; top: 90px; background: radial-gradient(circle at 30% 30%, #271258, #0c0a23 60%, #0c0a22); box-shadow: 0 0 80px rgba(90,34,220, .25); }
         .planet-latar.b { width: 160px; height: 160px; left: 4%; bottom: 120px; background: radial-gradient(circle at 30% 30%, #3b3536, #121011 70%); animation-delay: -4s; }
-        .planet-latar.c { width: 60px; height: 60px; left: 22%; top: 160px; background: radial-gradient(circle at 30% 30%, #ff8a95, var(--merah-tua)); animation-delay: -2s; }
+        .planet-latar.c { width: 60px; height: 60px; left: 22%; top: 160px; background: radial-gradient(circle at 30% 30%, #ae8dfc, var(--merah-tua)); animation-delay: -2s; }
         .kontak-isi { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; max-width: 980px; margin: 0 auto; position: relative; z-index: 2; }
         .kotak { border-radius: 20px; padding: 28px; }
         .kotak h3 { font-family: var(--judul); font-size: 1.4rem; }
         .kotak > p { color: var(--pudar); font-size: .9rem; margin-bottom: 20px; }
         .isian { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px; border-radius: 12px; margin-bottom: 12px; background: rgba(255, 255, 255, .04); border: 1px solid var(--garis); transition: border-color .25s, box-shadow .25s; }
-        .isian:focus-within { border-color: var(--merah); box-shadow: 0 0 0 3px rgba(225, 29, 46, .15); }
+        .isian:focus-within { border-color: var(--merah); box-shadow: 0 0 0 3px rgba(90,34,220, .15); }
         .isian svg { color: var(--redup); margin-top: 3px; }
         .isian input, .isian textarea { flex: 1; background: none; border: 0; outline: 0; color: var(--putih); font: inherit; font-size: .92rem; resize: vertical; }
         .isian textarea { min-height: 120px; }
         .kirim { width: 100%; justify-content: center; margin-top: 6px; }
         .temukan { display: flex; flex-direction: column; gap: 10px; }
         .temukan a { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--garis); transition: all .25s; }
-        .temukan a:hover { border-color: var(--merah); transform: translateX(5px); background: rgba(225, 29, 46, .07); }
-        .temukan .ikon-bulat { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: rgba(225, 29, 46, .14); color: var(--merah-terang); }
+        .temukan a:hover { border-color: var(--merah); transform: translateX(5px); background: rgba(90,34,220, .07); }
+        .temukan .ikon-bulat { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: rgba(90,34,220, .14); color: var(--merah-terang); }
         .temukan b { display: block; font-size: .9rem; }
         .temukan span { font-size: .78rem; color: var(--pudar); word-break: break-all; }
 
@@ -447,7 +451,7 @@
                 display: flex; flex-direction: column;
                 position: absolute; top: 72px; left: 4%; right: 4%;
                 padding: 12px; border-radius: 16px;
-                background: rgba(10, 4, 6, .95); border: 1px solid var(--garis);
+                background: rgba(12, 10, 34, .95); border: 1px solid var(--garis);
             }
             .hero, .tentang-atas, .dua-kolom, .kontak-isi { grid-template-columns: 1fr; }
             .hero { text-align: center; }
@@ -759,10 +763,10 @@
 
         // Teks mengetik: bagian pertama berwarna merah, sisanya putih
         const KALIMAT = [
-            ['Web', ' Developer'],
-            ['Mahasiswi', ' RPL'],
-            ['Laravel', ' Enthusiast'],
-            ['Game', ' Maker'],
+            ['Web', ' Developer', '#b06bff'],
+            ['Mahasiswi', ' RPL', '#4ade80'],
+            ['Laravel', ' Enthusiast', '#60a5fa'],
+            ['Game', ' Maker', '#f7c948'],
         ];
 
 
@@ -819,7 +823,7 @@
             const [panjang, setPanjang] = useState(0);
             const [hapus, setHapus] = useState(false);
 
-            const [warna, sisa] = KALIMAT[index];
+            const [warna, sisa, warnaKata] = KALIMAT[index];
             const penuh = warna + sisa;
 
             useEffect(() => {
@@ -837,7 +841,7 @@
 
             return (
                 <>
-                    Seorang <span className="merah">{warna.slice(0, panjang)}</span>
+                    Seorang <span style={{ color: warnaKata }}>{warna.slice(0, panjang)}</span>
                     {sisa.slice(0, Math.max(0, panjang - warna.length))}
                     <span className="kursor"></span>
                 </>
@@ -908,7 +912,7 @@
                         const x = cx + (b.x / b.z) * skala, y = cy + (b.y / b.z) * skala;
                         const xl = cx + (b.x / zLama) * skala, yl = cy + (b.y / zLama) * skala;
                         const terang = 1 - b.z;
-                        ctx.strokeStyle = b.merah ? `rgba(255,77,94,${terang})` : `rgba(255,255,255,${terang})`;
+                        ctx.strokeStyle = b.merah ? `rgba(132,81,251,${terang})` : `rgba(255,255,255,${terang})`;
                         ctx.lineWidth = terang * 2.2;
                         ctx.beginPath(); ctx.moveTo(xl, yl); ctx.lineTo(x, y); ctx.stroke();
                     }
@@ -1017,7 +1021,7 @@
                     for (const b of bintang) {
                         const y = (((b.y * h - sy * b.d * 0.35) % h) + h) % h;
                         const kedip = 0.55 + Math.sin(t * 0.03 + b.f) * 0.45;
-                        ctx.fillStyle = b.merah ? `rgba(255,90,105,${kedip})` : `rgba(255,255,255,${kedip * 0.9})`;
+                        ctx.fillStyle = b.merah ? `rgba(141,94,251,${kedip})` : `rgba(255,255,255,${kedip * 0.9})`;
                         ctx.beginPath(); ctx.arc(b.x * w, y, b.r, 0, Math.PI * 2); ctx.fill();
                     }
 
@@ -1068,9 +1072,9 @@
                         if (m.kena > 0) m.kena -= 1;
                         // ekor api
                         const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 50, m.y - m.vy * 50);
-                        g.addColorStop(0, 'rgba(255,120,90,.7)');
-                        g.addColorStop(0.4, 'rgba(225,29,46,.35)');
-                        g.addColorStop(1, 'rgba(225,29,46,0)');
+                        g.addColorStop(0, 'rgba(255,190,90,.8)');
+                        g.addColorStop(0.4, 'rgba(255,110,40,.4)');
+                        g.addColorStop(1, 'rgba(255,80,30,0)');
                         ctx.strokeStyle = g; ctx.lineWidth = m.r * 1.4; ctx.lineCap = 'round';
                         ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 50, m.y - m.vy * 50); ctx.stroke();
                         // batu
@@ -1082,10 +1086,10 @@
                         });
                         ctx.closePath();
                         const isi = ctx.createRadialGradient(-m.r * 0.3, -m.r * 0.3, 1, 0, 0, m.r);
-                        isi.addColorStop(0, m.kena ? '#ffb3ba' : '#6a4a46');
-                        isi.addColorStop(1, '#1e1214');
+                        isi.addColorStop(0, m.kena ? '#ffe2b0' : '#9a6a4a');
+                        isi.addColorStop(1, '#2a1a14');
                         ctx.fillStyle = isi; ctx.fill();
-                        ctx.strokeStyle = 'rgba(255,140,120,.55)'; ctx.lineWidth = 1.2; ctx.stroke();
+                        ctx.strokeStyle = 'rgba(255,170,90,.55)'; ctx.lineWidth = 1.2; ctx.stroke();
                         ctx.fillStyle = 'rgba(0,0,0,.35)';
                         ctx.beginPath(); ctx.arc(m.r * 0.25, m.r * 0.1, m.r * 0.22, 0, Math.PI * 2); ctx.fill();
                         ctx.restore();
@@ -1097,13 +1101,13 @@
                         const lebar = 34;
                         ctx.fillStyle = 'rgba(255,255,255,.15)';
                         ctx.fillRect(m.x - lebar / 2, m.y - m.r - 9, lebar, 3);
-                        ctx.fillStyle = '#ff4d5e';
+                        ctx.fillStyle = '#4ade80';
                         ctx.fillRect(m.x - lebar / 2, m.y - m.r - 9, lebar * (m.hp / m.hpMaks), 3);
                     }
                     pecahan = pecahan.filter((p) => p.umur > 0);
                     for (const p of pecahan) {
                         p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96; p.umur -= 0.025;
-                        ctx.fillStyle = `rgba(255,${80 + p.umur * 120},90,${p.umur})`;
+                        ctx.fillStyle = `rgba(255,${110 + p.umur * 110},60,${p.umur})`;
                         ctx.beginPath(); ctx.arc(p.x, p.y, 2.2 * p.umur + 0.5, 0, Math.PI * 2); ctx.fill();
                     }
 
@@ -1121,11 +1125,11 @@
                             ctx.beginPath(); ctx.moveTo(tx, ty);
                             ctx.quadraticCurveTo((tx + p.x) / 2 + p.vy * 6, (ty + p.y) / 2 - p.vx * 6, p.x, p.y);
                             ctx.stroke();
-                            ctx.fillStyle = 'rgba(255,200,205,.85)';
+                            ctx.fillStyle = 'rgba(200,240,255,.9)';
                             ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2); ctx.fill();
                         }
                         const g = ctx.createRadialGradient(tx, ty, 0, tx, ty, 18);
-                        g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,77,94,0)');
+                        g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(132,81,251,0)');
                         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(tx, ty, 18, 0, Math.PI * 2); ctx.fill();
                     }
 
@@ -1253,22 +1257,22 @@
                     <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice">
                         <defs>
                             <linearGradient id="tebing" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0" stopColor="#2a0f15" /><stop offset=".6" stopColor="#12060a" /><stop offset="1" stopColor="#050203" />
+                                <stop offset="0" stopColor="#2c2a72" /><stop offset=".6" stopColor="#17164a" /><stop offset="1" stopColor="#120f34" />
                             </linearGradient>
                             <linearGradient id="tebingJauh" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0" stopColor="#3a1219" /><stop offset="1" stopColor="#0c0406" />
+                                <stop offset="0" stopColor="#3a3488" /><stop offset="1" stopColor="#1c174f" />
                             </linearGradient>
                             <linearGradient id="tanah" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0" stopColor="#1c0a0e" /><stop offset="1" stopColor="#040102" />
+                                <stop offset="0" stopColor="#1f1d58" /><stop offset="1" stopColor="#100d2e" />
                             </linearGradient>
                             <linearGradient id="kristal" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0" stopColor="#ffc2c8" /><stop offset=".35" stopColor="#ff4d5e" /><stop offset="1" stopColor="#5a0710" />
+                                <stop offset="0" stopColor="#d6fffb" /><stop offset=".35" stopColor="#3fd8cf" /><stop offset="1" stopColor="#0d4a63" />
                             </linearGradient>
                             <radialGradient id="cahayaKristal">
-                                <stop offset="0" stopColor="#ff4d5e" stopOpacity=".7" /><stop offset="1" stopColor="#ff4d5e" stopOpacity="0" />
+                                <stop offset="0" stopColor="#3fd8cf" stopOpacity=".6" /><stop offset="1" stopColor="#3fd8cf" stopOpacity="0" />
                             </radialGradient>
                             <linearGradient id="kabut" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0" stopColor="#e11d2e" stopOpacity="0" /><stop offset="1" stopColor="#e11d2e" stopOpacity=".18" />
+                                <stop offset="0" stopColor="#6a3df0" stopOpacity="0" /><stop offset="1" stopColor="#6a3df0" stopOpacity=".22" />
                             </linearGradient>
                         </defs>
 
@@ -1279,11 +1283,11 @@
                         <path fill="url(#tebingJauh)" opacity=".6" d="M0 640V360l80-34 60 40 80-84 80 60 80-40 90 50 90-80 90 60 90-40 90 60 90-70 90 60 90-50 90 60 90-50 80 40 80-30v300z" />
 
                         {/* pilar batu kiri */}
-                        <path fill="url(#tebing)" stroke="rgba(255,77,94,.28)" strokeWidth="1.5" d="M0 640V110l38-64 30 90 26-40 26 120 30-20 24 130 36 50 30 264z" />
-                        <path fill="url(#tebing)" stroke="rgba(255,77,94,.2)" strokeWidth="1.2" d="M150 640l40-330 25-50 25 70 30-30 30 340z" />
+                        <path fill="url(#tebing)" stroke="rgba(132,81,251,.28)" strokeWidth="1.5" d="M0 640V110l38-64 30 90 26-40 26 120 30-20 24 130 36 50 30 264z" />
+                        <path fill="url(#tebing)" stroke="rgba(132,81,251,.2)" strokeWidth="1.2" d="M150 640l40-330 25-50 25 70 30-30 30 340z" />
                         {/* pilar batu kanan */}
-                        <path fill="url(#tebing)" stroke="rgba(255,77,94,.28)" strokeWidth="1.5" d="M1440 640V80l-40-50-30 90-30-40-30 140-30-20-30 130-30 50-30 260z" />
-                        <path fill="url(#tebing)" stroke="rgba(255,77,94,.2)" strokeWidth="1.2" d="M1300 640l-40-360-25-40-30 90-25-30-30 340z" />
+                        <path fill="url(#tebing)" stroke="rgba(132,81,251,.28)" strokeWidth="1.5" d="M1440 640V80l-40-50-30 90-30-40-30 140-30-20-30 130-30 50-30 260z" />
+                        <path fill="url(#tebing)" stroke="rgba(132,81,251,.2)" strokeWidth="1.2" d="M1300 640l-40-360-25-40-30 90-25-30-30 340z" />
 
                         {/* pendar di bawah kristal */}
                         <ellipse className="kristal-kedip" cx="290" cy="540" rx="150" ry="60" fill="url(#cahayaKristal)" />
@@ -1295,9 +1299,9 @@
 
                         {/* tanah depan */}
                         <path fill="url(#tanah)" d="M0 640V548c160-26 300 14 470-8s330-30 500-4 300-22 470-6v110z" />
-                        <path fill="none" stroke="rgba(255,77,94,.45)" strokeWidth="1.5" d="M0 548c160-26 300 14 470-8s330-30 500-4 300-22 470-6" />
+                        <path fill="none" stroke="rgba(132,81,251,.45)" strokeWidth="1.5" d="M0 548c160-26 300 14 470-8s330-30 500-4 300-22 470-6" />
                         {/* batu kecil di tanah */}
-                        <path fill="#1a0b0f" d="M560 560l20-14 26 4 10 12zM820 556l14-10 22 2 8 10zM420 572l12-8 16 2 6 8zM980 566l16-10 20 4 6 8z" />
+                        <path fill="#0f0c2a" d="M560 560l20-14 26 4 10 12zM820 556l14-10 22 2 8 10zM420 572l12-8 16 2 6 8zM980 566l16-10 20 4 6 8z" />
                     </svg>
                 </div>
             );
